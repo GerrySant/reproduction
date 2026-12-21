@@ -130,3 +130,11 @@ To check the report locally:
 ```bash
 python3 .agents/skills/reproduce-paper/scripts/validate_reproduction.py papers/alabduallah-2025-islrhphmoadl
 ```
+
+## Author and team contact
+
+Decision: `contacted`. The corresponding author was asked for the code and the three details judged most important.
+
+Contacts:
+
+- `author-questions-1` (post-attempt clarification, sent 2026-12-17 by a study team member to the paper's corresponding author): a request for the original code, plus three questions: which images form the subset (30,000 in Table 1 versus 58,000 implied by the text); how the ResNeXt101, VGG19 and ViT features were combined into the BiGRU input; and which hyperparameters the hybrid optimization tuned, within which ranges.

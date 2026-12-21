@@ -20402,7 +20402,8 @@
       "paper_says": "\"random rotation with 0.2 degrees and random horizontal and vertical flipping\" (§3.3)",
       "used": "Horizontal/vertical flips and rotation within ±0.2 degrees. No random augmentation for transfer models.",
       "basis": "Literal reading of \"0.2 degrees\" (scripts/models.py: RandomRotation(0.2/360.))",
-      "effect": "If the paper's 0.2 is the Keras RandomRotation factor, the intended range is ±0.2 × 360° = ±72°; the literal reading makes rotation negligible"
+      "effect": "If the paper's 0.2 is the Keras RandomRotation factor, the intended range is ±0.2 × 360° = ±72°; the literal reading makes rotation negligible",
+      "status": "Reviewed 2026-11-20 (#108): probably the Keras RandomRotation factor 0.2 (±72°) mistyped as degrees. The literal reading is kept and CNN-3 is not re-run, because the reviewer judged the effect on the conclusions immaterial."
     },
     {
       "id": "loss-and-metrics",
@@ -20419,7 +20420,6 @@
       "used": "Report epoch one and the final epoch, without best-score selection. Float32 with TensorFlow's default TF32 enabled."
     }
   ],
-  "contacts": [],
   "execution_note": "All 16 models completed, including eight verified checkpoint continuations. No GPU training remains active. Target coverage is partial: 28 accuracy values assessed, 4 VGG accuracy values excluded after review, 96 other metrics retained as conditional observations because their definitions remain unresolved.",
   "authorization": {
     "date": "2026-11-04",
@@ -20992,6 +20992,32 @@
         "base-image-probe"
       ],
       "effect": "None on results: the probe downloads nothing from Hugging Face."
+    }
+  ],
+  "author_contact_decision": {
+    "reason_code": "contacted",
+    "detail": "The corresponding author was asked for the code and the three details judged most important: training settings, the meaning of the 0.2 rotation and the loss and metric definitions."
+  },
+  "contacts": [
+    {
+      "id": "author-questions-1",
+      "kind": "post_attempt_author_clarification",
+      "party": "The paper's corresponding author, by email",
+      "sent_at": "2026-12-17",
+      "sent_by_role": "study team member",
+      "purpose": "Ask for the original code; the optimizer, learning rate, schedule, batch size and trained layers; whether 'random rotation with 0.2 degrees' means ±0.2° or the Keras factor 0.2 (±72°); and which loss produced Table 7's values (Section 4.4 says MSE, Table 7 reports up to 17.744) and whether precision, recall and F1 were macro-averaged. Answers would replace the listed guesses.",
+      "related_ids": [
+        "training-protocol",
+        "optimizer-lr-batch",
+        "trainable-layers",
+        "cnn-augmentation",
+        "loss-and-metrics"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-17",
+      "changed": null
     }
   ]
 }

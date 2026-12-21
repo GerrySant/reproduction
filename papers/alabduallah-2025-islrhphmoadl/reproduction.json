@@ -4370,7 +4370,6 @@
       "status": "superseded: superseded by conditional_cost_revision and current conditional_architecture/conditional_optimization; original text retained as decision history."
     }
   ],
-  "contacts": [],
   "limitations": [
     "Absence of located code is not proof no code exists.",
     "References 36-39 were inspected (reference 38 in the accepted author manuscript). Four baseline accuracies match results on different datasets; the remaining accuracies and all 44 non-accuracy baseline values could not be traced to corresponding results. Copying remains an inference, not a confirmed fact.",
@@ -5404,5 +5403,29 @@
       }
     ]
   },
-  "noncompliance": []
+  "noncompliance": [],
+  "author_contact_decision": {
+    "reason_code": "contacted",
+    "detail": "The corresponding author was asked for the code and the three details judged most important: the image subset, the feature fusion and the search settings."
+  },
+  "contacts": [
+    {
+      "id": "author-questions-1",
+      "kind": "post_attempt_author_clarification",
+      "party": "The paper's corresponding author, by email",
+      "sent_at": "2026-12-17",
+      "sent_by_role": "study team member",
+      "purpose": "Ask for the original code; which images form the subset (Table 1 lists 30,000, while 2,000 per class for 29 classes gives 58,000); how the ResNeXt101, VGG19 and ViT features were combined into the BiGRU input sequence; and which hyperparameters the hybrid optimization tuned and within which ranges. Answers would replace the listed guesses.",
+      "related_ids": [
+        "conditional-58000-subset",
+        "conditional-spatial-fusion",
+        "search-parameters"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-17",
+      "changed": null
+    }
+  ]
 }
