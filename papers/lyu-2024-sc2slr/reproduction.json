@@ -13,15 +13,29 @@
       ]
     },
     {
+      "agent_id": "claude-code-opus-5-5-maintenance-2026-11-24",
+      "model": "Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "harness": "Claude Code",
+      "harness_version": "2.1.331",
+      "scope": "Report maintenance to contract v2.0.0 on 2026-11-24, recovered on 2026-12-21 from the commits, the PR and the retained session transcript. It rebased the branch on upstream main and read the Modal billing report. It then migrated reproduction.json and README.md: guesses_and_deviations kinds, noncompliance entries, compute.modal_app_ids, compute.usage, the queue_record assignment and the Dockerfile FROM digest pin. It committed 9010750, force-pushed the branch, replaced the PR description and marked PR #68 ready for review. It ran no experiment, so no run lists it. The PR comment of 2026-11-24 13:57 UTC was posted from the operator's account and does not appear in the transcript, so it is not attributed to this agent.",
+      "evidence": [
+        "Commit 9010750 ('SC2SLR: migrate the record to the v2.0.0 contract', authored 2026-11-24T13:49:58Z) carries the trailer 'Co-Authored-By: Claude Opus 5.5'. The trailer alone does not identify the model.",
+        "PR #68 timeline: the description was replaced and the PR was marked ready for review on 2026-11-24. The PR shows no model or application metadata.",
+        "The operator's local Claude Code session transcript 7b52a932-5542-48a4-8ce3-689de303ce08 is retained but not committed. It covers 2026-11-24 13:35-14:00 UTC and is the only retained transcript that mentions this paper on that date. All 150 assistant messages name model 'claude-opus-5-5', with effort setting 'xhigh'. Every entry that carries a client version gives '2.1.331'. The transcript contains the commit, the force-push, the 'gh pr edit' and the 'gh pr ready' commands, and the billing-report read.",
+        "Sources searched on 2026-12-21: the branch's commits, PR #68's description, comments and reviews, and the operator's retained Claude Code transcripts for this repository and its sibling worktrees."
+      ]
+    },
+    {
       "agent_id": "claude-code-opus-5-5-maintenance-2026-12-21",
       "model": "Opus 5.5",
       "model_id": "claude-opus-5-5",
       "harness": "Claude Code",
       "harness_version": "2.1.352",
-      "scope": "Report maintenance to contract v3.0.1 on 2026-12-21: merged main into the branch, added author_contact_decision (pending_human, 11 draft questions linked to gates and guesses) and the README's decision section and Contact IDs column. Ran no experiment, so no run lists this agent.",
+      "scope": "Report maintenance to contract v3.0.1 on 2026-12-21: merged main into the branch, added author_contact_decision (pending_human, 11 draft questions linked to gates and guesses), the README's decision section and Contact IDs column, and the recovered attribution of the 2026-11-24 maintenance. Ran no experiment, so no run lists this agent.",
       "evidence": [
         "Session metadata on 2026-12-21: the session's system context names the model 'Opus 5.5' with model ID 'claude-opus-5-5' running in Claude Code.",
-        "Session transcript on 2026-12-21: every entry that carries a client version gives '2.1.352'. 'claude --version' printed '2.1.353 (Claude Code)', the CLI installed on disk after an update, not the running session."
+        "Session transcript on 2026-12-21: every entry that carries a client version gives '2.1.352', and the effort setting is 'xhigh'. 'claude --version' printed '2.1.353 (Claude Code)', the CLI installed on disk after an update, not the running session."
       ]
     }
   ],
