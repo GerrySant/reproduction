@@ -2677,7 +2677,7 @@
         ]
       },
       {
-        "text": "configs/baseline.yaml sets 80 epochs, batch size 1 and RandomHorizontalFlip(0.5), while Sections 4.2 and 4.3 give 120 epochs, batch size 4 and exclude horizontal flipping. Which settings produced Table 3, and were the optimizer and weight decay the config's Adam with weight decay 1e-4? We assumed the paper's 120 epochs, batch size 4 and no horizontal flip, with the config's Adam, weight decay 1e-4 and learning rate 1e-4 divided by 5 after epochs 40 and 60.",
+        "text": "configs/baseline.yaml sets 80 epochs and batch size 1, and the training transform in dataset/dataloader_video.py applies RandomHorizontalFlip(0.5), while Sections 4.2 and 4.3 give 120 epochs, batch size 4 and exclude horizontal flipping. Which settings produced Table 3, and were the optimizer and weight decay the config's Adam with weight decay 1e-4? We assumed the paper's 120 epochs, batch size 4 and no horizontal flip, with the config's Adam, weight decay 1e-4 and learning rate 1e-4 divided by 5 after epochs 40 and 60.",
         "related_ids": [
           "schedule",
           "no-horizontal-flip",
