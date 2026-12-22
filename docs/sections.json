@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-written descriptions of the reproduction.json contract, paraphrased from AGENTS.md, the reproduce-paper templates and references, and validate_reproduction.py. Those files are authoritative. Edit this file when the contract changes, then run: python3 docs/build_index.py",
+  "_comment": "Hand-written descriptions of the reproduction.json contract, paraphrased from AGENTS.md, the reproduce-paper templates and references, and validate_reproduction.py. Those files are authoritative. Edit this file when the contract changes, then run: python3 docs/build_json_anatomy.py",
   "groups": {
     "provenance": "Provenance",
     "inputs": "Inputs and definitions",

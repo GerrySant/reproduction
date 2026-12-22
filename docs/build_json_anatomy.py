@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build docs/index.html, the interactive guide to the reproduction.json layout.
+"""Build docs/repro-sign-json-anatomy.html, the interactive guide to the reproduction.json layout.
 
 Run from the repository root:
 
-    python3 docs/build_index.py
+    python3 docs/build_json_anatomy.py
 
 Inputs:
 - docs/sections.json: hand-written descriptions of each top-level section
   (fields, rules, ID references). Edit it when the contract changes.
-- docs/index.template.html: the page; its __DATA__ placeholder receives the data.
+- docs/repro-sign-json-anatomy.template.html: the page; its __DATA__ placeholder receives the data.
 - papers/*/reproduction.json: merged records, for usage counts and examples.
 
 The snapshot commit and date are those of the last commit that touched the
@@ -135,11 +135,11 @@ def main() -> None:
         "sha": sha,
         "date": date,
     }
-    template = (DOCS / "index.template.html").read_text(encoding="utf-8")
+    template = (DOCS / "repro-sign-json-anatomy.template.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     page = template.replace("__DATA__", payload)
-    (DOCS / "index.html").write_text(page, encoding="utf-8")
-    print(f"wrote docs/index.html: {len(sections)} sections, {len(records)} records, {sha}")
+    (DOCS / "repro-sign-json-anatomy.html").write_text(page, encoding="utf-8")
+    print(f"wrote docs/repro-sign-json-anatomy.html: {len(sections)} sections, {len(records)} records, {sha}")
 
 
 if __name__ == "__main__":
