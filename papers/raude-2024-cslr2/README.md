@@ -22,6 +22,7 @@ Level 1 was planned and never exercised: official code and a released checkpoint
 | --- | --- | --- | --- | --- |
 | `claude-opus-5-5-claude-code` | Claude Opus 5.5 (`claude-opus-5-5`) | Claude Code 2.1.316 | 2026-11-02: assignment intake, paper verification, target ledger, source search and pinning, read-only Modal Volume inspection, target and data gates | Session system context names the model and ID. `claude --version` returned 2.1.316, and the session transcript confirms that version for the running client, with effort `xhigh`. No runs executed. |
 | `claude-opus-5-5-claude-code-closure` | Claude Opus 5.5 (`claude-opus-5-5`) | Claude Code 2.1.331 | 2026-11-24: report maintenance and closure. Rebase onto the current contract, queue-export re-ingestion, recording the BBC refusal as reported by the operator, gate resolutions, terminal results, status, guesses and deviations | Session system context names the model and ID; the session transcript records client version 2.1.331 and effort `xhigh`. Did not contact the BBC and ran no experiment. |
+| `claude-opus-5-5-claude-code-contract-v3` | Claude Opus 5.5 (`claude-opus-5-5`) | Claude Code 2.1.355 | 2026-12-22: report maintenance to contract v3.1.0. Merge of `main`, author-contact decision as set by the operator, the four BOBSL data-access contacts as reported by the operator, the renewed request in gate `data-bobsl-access`, README contact section | Session system context names the model and ID; the session transcript records client version 2.1.355 and effort `xhigh`. Did not contact the BBC or the authors and ran no experiment. |
 
 ## Scope and target contract
 
@@ -228,6 +229,10 @@ On 2026-11-02, `check_modal_dataset.sh bobsl` and `check_modal_dataset.sh bobsl-
 
 The study accepted the refusal. No BOBSL file, `bobsl.zip`, CSLR² checkpoint or T5 bundle was downloaded at any point, and no other route to the data was attempted. The correspondence is held by the study and is not quoted here.
 
+- **2026-12-08:** the study lead sent the BBC a renewed request for permission (`bobsl-access-renewed-request`). No reply as of 2026-12-22; the resolution stands unless the BBC grants it.
+
+Each message is recorded as a `data_access` contact under Author and team contact.
+
 **Scope of the refusal.** It is a constraint from the composition of the REPRO-SIGN consortium, not evidence that the paper's data is unavailable in general. BOBSL remains offered to eligible non-commercial academic researchers under the BBC terms.
 
 ### Split entries without data
@@ -293,7 +298,7 @@ None.
 
 - **BOBSL page.** It could not be fetched (TLS reset, HTTP 503; WebFetch failed; Wayback rate-limited). The BOBSL arXiv paper was used for the licence basis and split counts instead.
 - **Project licence link.** The README's `imagine.enpc.fr` licence URL returns 404. The redirected GitHub Pages copy was used.
-- **BOBSL access request (2026-11-02 to 2026-11-24).** Refused by the BBC; see the data gate above. This is the terminal blocker. No workaround was attempted.
+- **BOBSL access request (2026-11-02 to 2026-11-24).** Refused by the BBC; see the data gate above. This is the terminal blocker. No workaround was attempted. A renewed request sent on 2026-12-08 has no reply as of 2026-12-22.
 
 ## Candidate flags, ethics, and human evaluation
 
@@ -302,7 +307,18 @@ None.
 
 ## Author and team contact
 
-- **Authors:** none contacted.
+**Decision:** `third_party_blocker`. The blocker is held by the BBC, not the authors: the BBC controls the BOBSL licence and refused REPRO-SIGN access on 2026-11-24 (gate `data-bobsl-access`), and every target is trained or evaluated on BOBSL. The five recorded conflicts (`sent-split-counts`, `cslr-test-size`, `readme-retrieval-test-size`, `checkpoint-selection`, `postprocessing-tuning-split`) are real, but no answer from the authors could make any target producible while BOBSL is unavailable. No questions were drafted. The study lead agreed with this decision on 2026-12-22 in the team chat. Revisit it if BOBSL access changes, for example if the BBC grants `bobsl-access-renewed-request`: the conflicts would then have to be settled before training and evaluation.
+
+The authors were not contacted. Every contact below is a data-access request to the BBC, the dataset owner; data requests never count as author contact. The agents took no part in the correspondence and record it as reported by the operator, paraphrased.
+
+| ID | Kind | Party | Sent | Sent by (role) | Purpose | Related IDs | Results disclosed | Response and date, or no reply as of | Changed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `bobsl-access-form` | `data_access` | BBC BOBSL dataset contact (dataset owner, not an author) | 2026-11-02 | study team member (data-access coordination) | Request permission to use BOBSL for REPRO-SIGN by sending the BBC Permission to Use form with a cover email. Permission would let the study obtain the features and annotations every target needs. No direct reply; the BBC's refusal of 2026-11-24 answered the reminder and is recorded on bobsl-access-reminder. | `data-bobsl-access` | No | No reply as of 2026-12-22 | Nothing yet |
+| `bobsl-access-follow-up` | `data_access` | BBC BOBSL dataset contact (dataset owner, not an author) | 2026-11-02 | study team member (data-access coordination) | Follow up on bobsl-access-form, naming this paper as the intended use of BOBSL. No direct reply; the BBC's refusal of 2026-11-24 answered the reminder and is recorded on bobsl-access-reminder. | `data-bobsl-access` | No | No reply as of 2026-12-22 | Nothing yet |
+| `bobsl-access-reminder` | `data_access` | BBC BOBSL dataset contact (dataset owner, not an author) | 2026-11-24 | study team member (data-access coordination) | Remind the BBC of the pending BOBSL access request (bobsl-access-form, bobsl-access-follow-up). | `data-bobsl-access` | No | The BBC refused access, paraphrased: it does not allow any commercial organisation to be involved in projects that use BOBSL, and a commercial organisation takes part in the REPRO-SIGN consortium. It also does not permit publishing model weights, which the request had marked as optional. (2026-11-24) | Blocked every target: gate data-bobsl-access was resolved as access denied, all 41 targets closed as not_produced with reason data_permission_blocked, and the pipeline is blocked_on_data. |
+| `bobsl-access-renewed-request` | `data_access` | BBC BOBSL dataset contact (dataset owner, not an author) | 2026-12-08 | study lead | Ask the BBC again for permission to use BOBSL after the 2026-11-24 refusal. A grant would reopen gate data-bobsl-access and make the targets attemptable. | `data-bobsl-access` | No | No reply as of 2026-12-22 | Nothing yet |
+
+Within the team:
+
 - **Operator:** decided the Table 4 scope at gate `target-table4-rows` on 2026-11-02. On 2026-11-24 the operator reported the BBC's refusal recorded at gate `data-bobsl-access`.
-- **BBC (dataset owner, not an author):** REPRO-SIGN requested BOBSL access through the BBC Permission to Use process on 2026-11-02 and was refused on 2026-11-24. This changed the outcome: the attempt closes as `blocked_on_data`. The agents took no part in the correspondence.
 - **`#repro-sign-team-r`:** on 2026-11-02 the team lead approved funding both training runs (CSLR² and InfoNCE) at gate `compute-training-runs`, without per-run limits on hours, GPU-hours, cost or restarts. The approval became moot on 2026-11-24 with the data refusal; nothing was run.

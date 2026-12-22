@@ -25,6 +25,18 @@
         "Session system context on 2026-11-24 identifies the model as Opus 5.5 with model ID claude-opus-5-5 running in Claude Code.",
         "Session transcript 99ccc927-5f70-4bdd-a1df-5d5ce6f4bbd1: 2026-11-24 entries record client version 2.1.331, and assistant entries record model claude-opus-5-5 with effort xhigh."
       ]
+    },
+    {
+      "agent_id": "claude-opus-5-5-claude-code-contract-v3",
+      "model": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "harness": "Claude Code",
+      "harness_version": "2.1.355",
+      "scope": "Report maintenance to contract v3.1.0 on 2026-12-22: merge of main, author_contact_decision (third_party_blocker, as set by the operator), the four BOBSL data_access contacts as reported by the operator, the renewed request in gate data-bobsl-access, and the README contact section. Did not contact the BBC or the authors and ran no experiment.",
+      "evidence": [
+        "Session system context on 2026-12-22 identifies the model as Opus 5.5 with model ID claude-opus-5-5 running in Claude Code.",
+        "Session transcript 982c5180-be16-416a-bafb-b3da2e7a9d84: 2026-12-22 entries record client version 2.1.355, and assistant entries record model claude-opus-5-5 with effort xhigh."
+      ]
     }
   ],
   "assignment": {
@@ -2138,6 +2150,7 @@
           "2026-11-24: the BBC R&D contact named in the form refused access.",
           "Reasons given, paraphrased: the BBC does not allow any involvement of commercial organisations in projects that use BOBSL, citing past disputes over preferential access, and REPRO-SIGN includes a commercially affiliated collaborator. The BBC also does not permit publishing model weights, which the request had marked as optional.",
           "The study accepted the refusal. No BOBSL file, bobsl.zip, CSLR² checkpoint or T5 bundle was downloaded at any point, and no other route to the data was attempted.",
+          "2026-12-08: the study lead sent the BBC a renewed request for permission (contact bobsl-access-renewed-request). No reply as of 2026-12-22; the resolution stands unless the BBC grants it.",
           "The refusal follows from the composition of the REPRO-SIGN consortium, not from the data being unavailable in general. BOBSL remains offered to eligible non-commercial academic researchers under the BBC terms."
         ]
       }
@@ -2302,5 +2315,75 @@
       ]
     }
   ],
-  "noncompliance": []
+  "noncompliance": [],
+  "author_contact_decision": {
+    "reason_code": "third_party_blocker",
+    "detail": "The blocker is held by the BBC, not the authors: the BBC controls the BOBSL licence and refused REPRO-SIGN access on 2026-11-24 (gate data-bobsl-access), and every target is trained or evaluated on BOBSL. The five recorded conflicts (sent-split-counts, cslr-test-size, readme-retrieval-test-size, checkpoint-selection, postprocessing-tuning-split) are real, but no answer from the authors could make any target producible while BOBSL is unavailable. No questions were drafted. The study lead agreed with this decision on 2026-12-22 in the team chat. Revisit it if BOBSL access changes, for example if the BBC grants bobsl-access-renewed-request: the conflicts would then have to be settled before training and evaluation."
+  },
+  "contacts": [
+    {
+      "id": "bobsl-access-form",
+      "kind": "data_access",
+      "party": "BBC BOBSL dataset contact (dataset owner, not an author)",
+      "sent_at": "2026-11-02",
+      "sent_by_role": "study team member (data-access coordination)",
+      "purpose": "Request permission to use BOBSL for REPRO-SIGN by sending the BBC Permission to Use form with a cover email. Permission would let the study obtain the features and annotations every target needs. No direct reply; the BBC's refusal of 2026-11-24 answered the reminder and is recorded on bobsl-access-reminder.",
+      "related_ids": [
+        "data-bobsl-access"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-22",
+      "changed": null
+    },
+    {
+      "id": "bobsl-access-follow-up",
+      "kind": "data_access",
+      "party": "BBC BOBSL dataset contact (dataset owner, not an author)",
+      "sent_at": "2026-11-02",
+      "sent_by_role": "study team member (data-access coordination)",
+      "purpose": "Follow up on bobsl-access-form, naming this paper as the intended use of BOBSL. No direct reply; the BBC's refusal of 2026-11-24 answered the reminder and is recorded on bobsl-access-reminder.",
+      "related_ids": [
+        "data-bobsl-access"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-22",
+      "changed": null
+    },
+    {
+      "id": "bobsl-access-reminder",
+      "kind": "data_access",
+      "party": "BBC BOBSL dataset contact (dataset owner, not an author)",
+      "sent_at": "2026-11-24",
+      "sent_by_role": "study team member (data-access coordination)",
+      "purpose": "Remind the BBC of the pending BOBSL access request (bobsl-access-form, bobsl-access-follow-up).",
+      "related_ids": [
+        "data-bobsl-access"
+      ],
+      "results_disclosed": false,
+      "response": "The BBC refused access, paraphrased: it does not allow any commercial organisation to be involved in projects that use BOBSL, and a commercial organisation takes part in the REPRO-SIGN consortium. It also does not permit publishing model weights, which the request had marked as optional.",
+      "response_at": "2026-11-24",
+      "no_reply_as_of": null,
+      "changed": "Blocked every target: gate data-bobsl-access was resolved as access denied, all 41 targets closed as not_produced with reason data_permission_blocked, and the pipeline is blocked_on_data."
+    },
+    {
+      "id": "bobsl-access-renewed-request",
+      "kind": "data_access",
+      "party": "BBC BOBSL dataset contact (dataset owner, not an author)",
+      "sent_at": "2026-12-08",
+      "sent_by_role": "study lead",
+      "purpose": "Ask the BBC again for permission to use BOBSL after the 2026-11-24 refusal. A grant would reopen gate data-bobsl-access and make the targets attemptable.",
+      "related_ids": [
+        "data-bobsl-access"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-22",
+      "changed": null
+    }
+  ]
 }
