@@ -110,6 +110,9 @@ the [`repro-sign`](https://huggingface.co/repro-sign) organization on Hugging Fa
   candidate ingestion, the Modal wrapper, stopping criteria, and record templates.
 - **[`CONTRIBUTING.md`](CONTRIBUTING.md)** — how to prepare a reproduction PR and how to review
   one.
+- **[`docs/`](docs)** — an interactive guide to the structure of `reproduction.json`: its
+  sections, ID references, required fields and status rules. Served at
+  <https://sign-language-processing.github.io/reproduction/>.
 - **`repositories/`** — pre-study Dockerfiles for third-party repos, kept for reference. Not a
   template for new work.
 
