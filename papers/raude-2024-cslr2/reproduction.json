@@ -2327,15 +2327,15 @@
       "party": "BBC BOBSL dataset contact (dataset owner, not an author)",
       "sent_at": "2026-11-02",
       "sent_by_role": "study team member (data-access coordination)",
-      "purpose": "Request permission to use BOBSL for REPRO-SIGN by sending the BBC Permission to Use form with a cover email. Permission would let the study obtain the features and annotations every target needs. No direct reply; the BBC's refusal of 2026-11-24 answered the reminder and is recorded on bobsl-access-reminder.",
+      "purpose": "Request permission to use BOBSL for REPRO-SIGN by sending the BBC Permission to Use form with a cover email. Permission would let the study obtain the features and annotations every target needs.",
       "related_ids": [
         "data-bobsl-access"
       ],
       "results_disclosed": false,
-      "response": null,
-      "response_at": null,
-      "no_reply_as_of": "2026-12-22",
-      "changed": null
+      "response": "Answered by the BBC's refusal of 2026-11-24, which covered the whole access request; the paraphrased reasons are recorded on bobsl-access-reminder.",
+      "response_at": "2026-11-24",
+      "no_reply_as_of": null,
+      "changed": "Blocked every target, through the refusal recorded on bobsl-access-reminder: gate data-bobsl-access was resolved as access denied."
     },
     {
       "id": "bobsl-access-follow-up",
@@ -2343,15 +2343,15 @@
       "party": "BBC BOBSL dataset contact (dataset owner, not an author)",
       "sent_at": "2026-11-02",
       "sent_by_role": "study team member (data-access coordination)",
-      "purpose": "Follow up on bobsl-access-form, naming this paper as the intended use of BOBSL. No direct reply; the BBC's refusal of 2026-11-24 answered the reminder and is recorded on bobsl-access-reminder.",
+      "purpose": "Follow up on bobsl-access-form, naming this paper as the intended use of BOBSL.",
       "related_ids": [
         "data-bobsl-access"
       ],
       "results_disclosed": false,
-      "response": null,
-      "response_at": null,
-      "no_reply_as_of": "2026-12-22",
-      "changed": null
+      "response": "Answered by the BBC's refusal of 2026-11-24, which covered the whole access request; the paraphrased reasons are recorded on bobsl-access-reminder.",
+      "response_at": "2026-11-24",
+      "no_reply_as_of": null,
+      "changed": "Blocked every target, through the refusal recorded on bobsl-access-reminder: gate data-bobsl-access was resolved as access denied."
     },
     {
       "id": "bobsl-access-reminder",
