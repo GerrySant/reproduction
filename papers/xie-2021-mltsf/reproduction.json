@@ -9234,7 +9234,6 @@
     },
     "compute": "A100-80GB preflight-3 completed in 271.44 seconds, peak allocated memory 16.35 GB. Full training not launched."
   },
-  "contacts": [],
   "guesses_and_deviations": [
     {
       "id": "batch-size",
@@ -9571,6 +9570,32 @@
         "data-audit-1"
       ],
       "effect": "Cache reuse only; the run's outputs do not depend on it."
+    }
+  ],
+  "author_contact_decision": {
+    "reason_code": "contacted",
+    "detail": "The authors were asked for the code or trained models and the three details judged most important: batch size and padding, decoding and checkpoint selection, and the GFE settings."
+  },
+  "contacts": [
+    {
+      "id": "author-questions-1",
+      "kind": "post_attempt_author_clarification",
+      "party": "The paper's authors, by email",
+      "sent_at": "2026-12-17",
+      "sent_by_role": "study team member",
+      "purpose": "Ask for the original code or trained models; the batch size and padding of videos within a batch; the CTC decoding (greedy or beam, beam width) and how the Table 3 checkpoint was chosen; and the GFE loss weight, start epoch and alignment refresh schedule. Answers would replace the listed guesses.",
+      "related_ids": [
+        "reconstruction-protocol",
+        "batch-size",
+        "decoding",
+        "checkpoint-selection",
+        "gfe-settings"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-17",
+      "changed": null
     }
   ]
 }

@@ -149,6 +149,11 @@ def valid_document() -> dict:
         "gates": [],
         "guesses_and_deviations": [],
         "noncompliance": [],
+        "author_contact_decision": {
+            "reason_code": "not_needed_artifacts_sufficient",
+            "detail": "The released code specifies the protocol.",
+        },
+        "contacts": [],
     }
 
 
@@ -172,6 +177,13 @@ def readme_text(document: dict) -> str:
             "Guesses and deviations", document.get("guesses_and_deviations") or []
         )
         + readme_section("Noncompliance", document.get("noncompliance") or [])
+        + readme_section(
+            "Author and team contact",
+            [
+                {"id": document["author_contact_decision"].get("reason_code")},
+                *document.get("contacts", []),
+            ],
+        )
     )
 
 
@@ -482,6 +494,11 @@ class ValidatorTest(unittest.TestCase):
             "gate_ids": ["evaluation-split"],
             "evidence": ["Table 1 gives counts but no split identifiers."],
         }
+        document["author_contact_decision"] = {
+            "reason_code": "human_declined",
+            "detail": "A reply is unlikely.",
+            "evidence": ["2026-12-01: the operator decided."],
+        }
         result = self.validate(document)
         self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -610,6 +627,312 @@ class ValidatorTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("needs a non-empty requirement", result.stderr)
         self.assertIn("references unknown run 'missing-run'", result.stderr)
+
+    def contact_document(self, **changes: object) -> dict:
+        document = valid_document()
+        document["guesses_and_deviations"] = [
+            {"id": "split", "kind": "guess", "description": "Split unpublished."}
+        ]
+        document["author_contact_decision"] = {
+            "reason_code": "contacted",
+            "detail": "The authors were asked for the split.",
+        }
+        document["contacts"] = [
+            {
+                "id": "author-questions-1",
+                "kind": "post_attempt_author_clarification",
+                "party": "Paper authors",
+                "sent_at": "2026-12-02",
+                "sent_by_role": "study team member",
+                "purpose": "Ask for the split.",
+                "related_ids": ["split"],
+                "results_disclosed": False,
+                "response": None,
+                "response_at": None,
+                "no_reply_as_of": "2026-12-20",
+                "changed": None,
+                **changes,
+            }
+        ]
+        return document
+
+    def decision_document(self, reason_code: str, **fields: object) -> dict:
+        document = self.contact_document()
+        document["contacts"] = []
+        document["author_contact_decision"] = {
+            "reason_code": reason_code,
+            "detail": "Fixture.",
+            **fields,
+        }
+        return document
+
+    def assert_valid(self, document: dict) -> None:
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_contact_decision_and_contacts_are_required(self) -> None:
+        readme = readme_text(valid_document())
+        for key, message in (
+            ("author_contact_decision", "author_contact_decision must be an object"),
+            ("contacts", "contacts must be an array"),
+        ):
+            document = valid_document()
+            del document[key]
+            result = self.validate(document, readme)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
+
+    def test_legacy_author_contact_is_rejected(self) -> None:
+        document = valid_document()
+        document["author_contact"] = "None."
+        self.assert_invalid(document, "author_contact is no longer supported")
+
+    def test_contact_entries_are_controlled(self) -> None:
+        self.assert_valid(self.contact_document())
+        answered = {
+            "response": "Split supplied.",
+            "response_at": "2026-12-10",
+            "no_reply_as_of": None,
+            "changed": "The guess was replaced.",
+        }
+        self.assert_valid(self.contact_document(**answered))
+        for changes, message in (
+            ({"kind": "email"}, "has invalid kind"),
+            ({"note": "x"}, "unknown field 'note'"),
+            ({"related_ids": ["missing"]}, "unknown gate or guess 'missing'"),
+            ({"sent_at": "2026-02-30"}, "sent_at must be null or a YYYY-MM-DD"),
+            ({"no_reply_as_of": None}, "needs a response or no_reply_as_of"),
+            ({"response_at": "2026-12-10"}, "has response_at but no response"),
+            (answered | {"changed": None}, "so it needs changed"),
+            (answered | {"no_reply_as_of": "2026-12-20"}, "both a response and"),
+            ({"results_disclosed": None}, "must be true or false"),
+            ({"purpose": " "}, "needs a non-empty purpose"),
+            ({"changed": " "}, "changed must be null or non-empty"),
+        ):
+            with self.subTest(changes=changes):
+                self.assert_invalid(self.contact_document(**changes), message)
+        document = self.contact_document()
+        del document["contacts"][0]["response_at"]
+        self.assert_invalid(document, "needs response_at")
+
+    def test_disclosed_results_need_noncompliance(self) -> None:
+        self.assert_valid(
+            self.contact_document(results_disclosed=True, sent_at="2026-11-30")
+        )
+        for sent_at in ("2026-12-01", None):
+            document = self.contact_document(results_disclosed=True, sent_at=sent_at)
+            self.assert_invalid(document, "disclosed results; record the lapse")
+            document["noncompliance"] = [
+                {
+                    "id": "results-disclosed",
+                    "description": "The message contained reproduced values.",
+                    "requirement": "AGENTS.md, Reporting integrity.",
+                    "contact_ids": ["author-questions-1"],
+                }
+            ]
+            self.assert_valid(document)
+            document["noncompliance"][0]["contact_ids"] = ["missing"]
+            self.assert_invalid(document, "unknown contact 'missing'")
+
+    def test_contact_decision_must_fit_the_record(self) -> None:
+        question = {"text": "Which split?", "related_ids": ["split"]}
+        self.assert_valid(self.decision_document("pending_human", questions=[question]))
+        self.assert_valid(
+            self.decision_document("human_declined", evidence=["2026-12-01: operator."])
+        )
+        agrees = self.decision_document("not_needed_agrees")
+        self.assert_invalid(agrees, "needs numerical_agreement agrees")
+        agrees["status"]["numerical_agreement"] = "agrees"
+        self.assert_valid(agrees)
+        for document, message in (
+            (self.decision_document("not_authorized"), "invalid reason_code"),
+            (self.decision_document("contacted"), "needs an author contact"),
+            (self.decision_document("third_party_blocker"), "needs pipeline blocked"),
+            (self.decision_document("human_declined"), "evidence must be an array"),
+            (
+                self.decision_document("human_declined", evidence=[]),
+                "evidence must be an array",
+            ),
+            (
+                self.decision_document("contacted", evidence=["x"]),
+                "unknown field 'evidence'",
+            ),
+            (self.decision_document("pending_human"), "must be a non-empty array"),
+            (
+                self.decision_document(
+                    "pending_human", questions=[question | {"related_ids": []}]
+                ),
+                "related_ids must not be empty",
+            ),
+            (
+                self.decision_document("pending_human", questions=["Which split?"]),
+                "questions[0] must be an object",
+            ),
+            (
+                self.decision_document(
+                    "pending_human", questions=[question | {"text": ""}]
+                ),
+                "questions[0] needs text",
+            ),
+            (self.decision_document("human_declined", detail=""), "needs detail"),
+        ):
+            with self.subTest(message=message):
+                self.assert_invalid(document, message)
+
+    def test_artifacts_cannot_suffice_when_information_is_missing(self) -> None:
+        for pipeline in ("insufficient_information", "blocked_on_data"):
+            document = self.decision_document("not_needed_artifacts_sufficient")
+            document["status"]["pipeline"] = pipeline
+            self.assert_invalid(document, "contradicts pipeline")
+
+    def test_data_contacts_are_not_author_contact(self) -> None:
+        document = self.contact_document(kind="data_access")
+        self.assert_invalid(document, "contacted needs an author contact")
+        self.assert_valid(self.contact_document(kind="author_artifact_request"))
+
+    def test_readme_lists_decision_and_contacts(self) -> None:
+        document = self.contact_document()
+        readme = readme_text(document)
+        for old, new in (
+            ("`contacted`", "x"),
+            ("`author-questions-1`", "x"),
+            ("## Author and team contact", "## Contact"),
+        ):
+            result = self.validate(document, readme.replace(old, new))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Author and team contact", result.stderr)
+
+    def assisted_document(self) -> tuple[dict, str]:
+        """An answered contact, a run that uses it, and its assisted result."""
+        document = self.contact_document(
+            response="Split supplied.",
+            response_at="2026-12-10",
+            no_reply_as_of=None,
+            changed="Run run-2 used the authors' split.",
+        )
+        run = copy.deepcopy(document["runs"][0])
+        run.update(
+            run_id="run-2",
+            contact_ids=["author-questions-1"],
+            started_at_utc="2026-12-11T10:00:00Z",
+            finished_at_utc="2026-12-11T10:01:00Z",
+            attempt={"group_id": "assisted", "number": 1, "max_attempts": 1},
+        )
+        run["stop_policy"] = {
+            "declared_at_utc": "2026-12-11T09:55:00Z",
+            "max_wall_time_seconds": 60,
+            "max_gpu_hours": None,
+            "max_cost_usd": None,
+        }
+        document["runs"].append(run)
+        target = document["targets"][0]
+        target["assisted_result"] = target["result"] | {
+            "reproduced_value": 0.5,
+            "difference": 0.0,
+            "run_ids": ["run-2"],
+        }
+        document["status"]["assisted"] = document["status"] | {
+            "numerical_agreement": "agrees",
+            "numerical_agreement_basis": "Equal to the paper.",
+        }
+        document["guesses_and_deviations"][0] |= {
+            "contact_ids": ["author-questions-1"],
+            "author_answer": "The authors sent their split.",
+        }
+        readme = (
+            "**Assisted pipeline status:** `complete`\n\n"
+            "**Assisted numerical agreement:** `agrees`\n\n"
+            "**Assisted preference level:** 1\n\n"
+            + readme_text(document).replace(
+                "## Author and team contact\n\n",
+                "## Author and team contact\n\n| `run-2` |\n",
+            )
+        )
+        return document, readme
+
+    def test_assisted_runs_results_and_status(self) -> None:
+        document, readme = self.assisted_document()
+        result = self.validate(document, readme)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        def broken(change) -> tuple[dict, str]:
+            document, readme = self.assisted_document()
+            change(document)
+            return document, readme
+
+        def cite_assisted_run(d: dict) -> None:
+            d["targets"][0]["result"]["run_ids"] = ["run-2"]
+
+        def early_run(d: dict) -> None:
+            d["runs"][1]["started_at_utc"] = "2026-12-09T10:00:00Z"
+            d["runs"][1]["stop_policy"]["declared_at_utc"] = "2026-12-09T09:00:00Z"
+
+        def unanswered(d: dict) -> None:
+            d["contacts"][0] |= {
+                "response": None,
+                "response_at": None,
+                "changed": None,
+                "no_reply_as_of": "2026-12-20",
+            }
+
+        def data_contact(d: dict) -> None:
+            d["contacts"][0]["kind"] = "data_access"
+
+        def independent_run(d: dict) -> None:
+            d["targets"][0]["assisted_result"]["run_ids"] = ["run-1"]
+
+        def no_assisted_status(d: dict) -> None:
+            del d["status"]["assisted"]
+
+        def no_assisted_result(d: dict) -> None:
+            del d["targets"][0]["assisted_result"]
+
+        def wrong_assisted_pipeline(d: dict) -> None:
+            d["status"]["assisted"]["pipeline"] = "partial"
+
+        def disclosed(d: dict) -> None:
+            d["contacts"][0]["results_disclosed"] = True
+            d["noncompliance"] = [
+                {
+                    "id": "disclosed",
+                    "description": "Values were disclosed.",
+                    "requirement": "AGENTS.md, Reporting integrity.",
+                    "contact_ids": ["author-questions-1"],
+                }
+            ]
+
+        def answer_without_contact(d: dict) -> None:
+            del d["guesses_and_deviations"][0]["contact_ids"]
+
+        for change, message in (
+            (cite_assisted_run, "result cites assisted run 'run-2'"),
+            (early_run, "must start on or after response_at"),
+            (unanswered, "has no response to use"),
+            (data_contact, "is not an author contact"),
+            (independent_run, "which lists no contact_ids"),
+            (no_assisted_status, "need a status.assisted object"),
+            (no_assisted_result, "needs an assisted_result"),
+            (wrong_assisted_pipeline, "status.assisted: all in-scope targets"),
+            (disclosed, "noncompliance entry whose run_ids include this run"),
+            (answer_without_contact, "author_answer and contact_ids together"),
+        ):
+            with self.subTest(change=change.__name__):
+                document, readme = broken(change)
+                result = self.validate(document, readme)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+        document, readme = self.assisted_document()
+        for old, message in (
+            ("**Assisted numerical agreement:** `agrees`", "assisted numerical"),
+            ("| `run-2` |", "runs that used an answer: run-2"),
+        ):
+            with self.subTest(readme=old):
+                result = self.validate(document, readme.replace(old, "x"))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+        document = valid_document()
+        document["status"]["assisted"] = dict(document["status"])
+        self.assert_invalid(document, "status.assisted needs a run with contact_ids")
 
     def test_legacy_deviation_and_guess_keys_are_rejected(self) -> None:
         document = valid_document()

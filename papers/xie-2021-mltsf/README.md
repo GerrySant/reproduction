@@ -170,3 +170,11 @@ python3 papers/xie-2021-mltsf/scripts/test_pipeline.py
 ## Attribution
 
 Codex (GPT-6 Astra) implemented and ran the reproduction; session metadata identified GPT-6.1 Sol for part of the early execution and monitoring. Claude Code (Opus 5.5) then reviewed it and wrote up this report. Per-agent details are in `reproduction.json.agents`.
+
+## Author and team contact
+
+Decision: `contacted`. The authors were asked for the code or trained models and the three details judged most important.
+
+Contacts:
+
+- `author-questions-1` (post-attempt clarification, sent 2026-12-17 by a study team member to the paper's authors): a request for the original code or trained models, plus three questions: the batch size and padding of videos within a batch; the CTC decoding and how the Table 3 checkpoint was chosen; and the GFE loss weight, start epoch and alignment refresh schedule.
