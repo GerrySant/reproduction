@@ -26,7 +26,7 @@
       "model_id": "claude-opus-5-6",
       "harness": "Claude Code",
       "harness_version": "2.1.355",
-      "scope": "Report maintenance to contract v3.1.0 on 2026-12-22 and 2026-12-23: merged main, re-imported the assignment as a queue_record from the original export, moved app IDs to modal_app_ids, recorded compute.usage from the Modal billing report, and recorded author_contact_decision and contacts with draft questions. Ran no experiment and changed no target value or status.",
+      "scope": "Report maintenance to contract v3.1.0 on 2026-12-22 and 2026-12-23: merged main, re-imported the assignment as a queue_record from the original export, moved app IDs to modal_app_ids, recorded compute.usage from the Modal billing report, and drafted the author questions and recorded author_contact_decision and contacts. Ran no experiment and changed no target value or status.",
       "evidence": [
         "Session system context identifies the model as Opus 5.6 with model ID claude-opus-5-6 running in Claude Code.",
         "Application version: the session transcript, written by the running client, records version 2.1.355; `claude --version` returned 2.1.356 on 2026-12-23, which is the CLI installed on disk."
@@ -5326,56 +5326,8 @@
     "compute_requirements": "Queue 'N/A'. The paper states no hardware or runtime; see compute_assessment for the preflight-based estimates. This attempt used USD 385.81 and 327.9 L4 GPU-hours of Modal compute in total (compute_budget.spend_checkpoints, 2026-11-14), within ceilings of CHF 450 and 380 L4 GPU-hours."
   },
   "author_contact_decision": {
-    "reason_code": "pending_human",
-    "detail": "The authors could settle the paper/code conflict on the final training data and the unpublished SL-GCN folds, schedule and checkpoint rule. The only contact so far, a Google Drive access request for the released radar/video weights, asked none of this. The questions have not been sent.",
-    "questions": [
-      {
-        "text": "Section 5 says each model was retrained on the full training set, but the released scripts train on held-out splits (80% for radar, 95% for video). We followed the released scripts. Which models produced Tables 1 and 3, and if they were retrained on all the data, how was training stopped?",
-        "related_ids": [
-          "published-code-over-paper-text",
-          "protocol-training-recipe"
-        ]
-      },
-      {
-        "text": "How were the five SL-GCN folds made? We assumed StratifiedKFold with 5 splits, shuffled, seed 1. Could you share the fold lists?",
-        "related_ids": [
-          "slgcn-fold-assignment"
-        ]
-      },
-      {
-        "text": "Which SL-GCN training settings did you use? We assumed SAM-SLR's: 250 epochs, base_lr 0.1, steps at 150 and 200, 20 warm-up epochs, with is_vector False for all streams. The released fold configs instead list 100 epochs, base_lr 0.01 and a step at 50.",
-        "related_ids": [
-          "slgcn-lr-schedule",
-          "slgcn-epoch-length",
-          "slgcn-training-config",
-          "slgcn-retrain-settings"
-        ]
-      },
-      {
-        "text": "How was the checkpoint of each SL-GCN fold chosen? We assumed the epoch with the best held-out top-1 accuracy.",
-        "related_ids": [
-          "slgcn-checkpoint-rule"
-        ]
-      },
-      {
-        "text": "Are \"Val Top-1\" and \"Test Top-1\" the Kaggle public and private leaderboard scores? We assumed so.",
-        "related_ids": [
-          "leaderboard-mapping"
-        ]
-      },
-      {
-        "text": "Are the per-stream scores in Table 2 computed from the mean logits of the five folds? We assumed so.",
-        "related_ids": [
-          "slgcn-per-stream-logits"
-        ]
-      },
-      {
-        "text": "Which TensorFlow/Keras versions trained the radar and video models? We used TensorFlow 2.15.1.",
-        "related_ids": [
-          "software-environment"
-        ]
-      }
-    ]
+    "reason_code": "contacted",
+    "detail": "After the independent attempt the authors were asked about the paper/code conflict on the final training data and the protocol details this attempt had to guess. They were also asked for the missing code and, again, for the released radar/video weights."
   },
   "contacts": [
     {
@@ -5392,7 +5344,33 @@
       "results_disclosed": false,
       "response": null,
       "response_at": null,
-      "no_reply_as_of": "2026-12-22",
+      "no_reply_as_of": "2026-12-23",
+      "changed": null
+    },
+    {
+      "id": "author-protocol-questions-2026-12-23",
+      "kind": "post_attempt_author_clarification",
+      "party": "The paper's authors",
+      "sent_at": "2026-12-23",
+      "sent_by_role": "study team member",
+      "purpose": "Ask which training data the final models used, how the SL-GCN folds, schedule and checkpoints were set, which Kaggle leaderboard is Val and which is Test, how Table 2's per-stream scores were formed, and which TensorFlow/Keras versions were used, each with this attempt's assumption, plus the experiment code (training configurations, fold lists, full-data retraining code) and, again, radar_final.h5 and video_final.h5. Answers could replace the listed guesses and settle the paper/code conflict on training data.",
+      "related_ids": [
+        "published-code-over-paper-text",
+        "protocol-training-recipe",
+        "slgcn-fold-assignment",
+        "slgcn-lr-schedule",
+        "slgcn-epoch-length",
+        "slgcn-training-config",
+        "slgcn-retrain-settings",
+        "slgcn-checkpoint-rule",
+        "leaderboard-mapping",
+        "slgcn-per-stream-logits",
+        "software-environment"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-23",
       "changed": null
     }
   ],
@@ -5981,7 +5959,7 @@
       "contact_ids": [
         "author-drive-access-request-2026-11-09"
       ],
-      "effect": "None: as of 2026-12-22 there is no reply and no access, and any weights received are evidence only.",
+      "effect": "None: as of 2026-12-23 there is no reply and no access, and any weights received are evidence only.",
       "resolution": "Recorded as an exception to the timing in contacts[author-drive-access-request-2026-11-09]."
     },
     {
