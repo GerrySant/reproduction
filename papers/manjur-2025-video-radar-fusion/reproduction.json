@@ -22,10 +22,50 @@
     }
   ],
   "assignment": {
-    "kind": "direct_user_request",
+    "kind": "queue_record",
     "source": {
       "path": "reproductions-36e6dc7d50d396e2f7aef5c584228fdcefde9020-2026-11-04.json",
       "sha256": "0e2d198f8d1ee52afc34d88d22d040c0f116681d3be895ac31df65fc4d8401e4"
+    },
+    "normalized": {
+      "title": "A Multimodal Video and Radar Fusion Framework for High-Accuracy Isolated Sign Language Recognition",
+      "year": 2025,
+      "venue": "ICCVW",
+      "pdf_url": "https://doi.org/10.1109/ICCVW69036.2025.00526",
+      "code_repos": [
+        "https://github.com/impressncsu/ICCV2025_MSLR"
+      ],
+      "what_to_reproduce": "Tables 1, 2 and 3",
+      "metric_ids": [
+        "wzc6kxyuhls6lut"
+      ],
+      "metric_records": [
+        {
+          "collectionId": "pbc_3017397517",
+          "collectionName": "metrics",
+          "comments": "",
+          "id": "wzc6kxyuhls6lut",
+          "name": "Accuracy",
+          "url": []
+        }
+      ],
+      "datasets": [
+        {
+          "id": "j6uaf64s8p2k281",
+          "name": "MultiMeDaLIS",
+          "available": "yes",
+          "license": "CC BY-NC-SA 4.0",
+          "urls": [
+            "https://www.kaggle.com/competitions/iccv-mslr-2025-track-2/data"
+          ],
+          "comments": ""
+        }
+      ],
+      "copied_scores": "no",
+      "compute_requirements": "N/A",
+      "includes_human_evaluation": "no",
+      "potential_ethical_concerns": "no",
+      "comments": ""
     },
     "record": {
       "assignees": [
@@ -121,8 +161,7 @@
       "paper": "xmql2sifznd637n",
       "status": "in_progress",
       "url": []
-    },
-    "detail": "Direct user-authorized tracker assignment, handled like papers/pu-2024-siformer. The export is one 'reproductions'-collection record (top-level status 'in_progress' belongs to the reproduction task); the paper record is nested under expand.paper with status 'final'. No confirmation field exists and the id values are internal queue record IDs, not the paper_id; ingest_candidate.py was not run and the export was not edited. Record preserved with every email address replaced by [redacted]. Requested scope: 'Tables 1, 2 and 3'. The operator stated that the internal 80/20-split numbers in Section 5 prose are out of scope unless they say otherwise."
+    }
   },
   "repository": {
     "base_commit": "1b1f8fdc85e5d48b9818a278c0611e088defe661",

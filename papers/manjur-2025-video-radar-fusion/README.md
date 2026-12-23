@@ -107,13 +107,13 @@ Every file had been scored by the driver's first poll, 21 s after its submission
 
 ### Assignment intake
 
-The assignment is a single `reproductions`-collection export, `reproductions-36e6dc7d50d396e2f7aef5c584228fdcefde9020-2026-11-04.json` (SHA-256 `0e2d198f…8401e4`), plus the publisher PDF and a local download of the authors' logit folder. It is recorded as `assignment.kind = direct_user_request`, following `papers/pu-2024-siformer`:
+The assignment is a single `reproductions`-collection export, `reproductions-36e6dc7d50d396e2f7aef5c584228fdcefde9020-2026-11-04.json` (SHA-256 `0e2d198f…8401e4`), plus the publisher PDF and a local download of the authors' logit folder. It is recorded as `assignment.kind = queue_record`, imported from that original export with `ingest_candidate.py`:
 
 - The paper record is nested under `expand.paper` with `status: final`.
 - The top-level `status: in_progress` belongs to the reproduction task.
-- There is no `confirmation` field, and the `id` values are queue record IDs, not the paper ID.
+- The `id` values are queue record IDs, not the paper ID.
 
-The export was not edited and `ingest_candidate.py` was not run. Every email address in the stored record is replaced with `[redacted]`.
+The export was not edited. Every email address in the stored record is replaced with `[redacted]`. Until 2026-12-23 this record called the assignment `direct_user_request`; the stored queue record and the source hash are unchanged.
 
 The queue's `what_to_reproduce` is "Tables 1, 2 and 3". The operator excluded the internal 80/20-split numbers in the Section 5 prose (88.18, 89.68, 92.50, 90.70, 95.83) unless they add them later.
 
