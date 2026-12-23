@@ -456,6 +456,33 @@ The projection was about 210 L4 GPU-hours and about USD 250–260.
 
 **Spend checkpoint, 2026-11-14: USD 385.81 and 327.9 L4 GPU-hours** (complete through 2026-11-12). On 2026-11-12, `slgcn-test-full-002`, `compare-slgcn-author-002`, `fusion-full-001` and their guards added USD 0.67 and about 0.5 L4-h. Nothing of this paper ran on Modal on 2026-11-13 or 2026-11-14 (only Volume listing, download and upload), and Kaggle scoring is free. By resource: L4 USD 262.30, CPU 75.09, memory 48.40, egress 0.02. Unless further runs are made, this is the attempt's final spend, leaving about CHF 64 and 52 L4-h under the CHF 450 / 380 ceilings.
 
+**Usage per GPU run (`compute.usage`).** Cost is the sum of the Modal billing report's own amounts for the run's apps (GPU, CPU, memory, egress), read on 2026-12-22; no cost is a rate estimate. L4 GPU-hours are the billed L4 cost divided by USD 0.80/h, the rate at the time. `slgcn-retrain-full-001`, `slgcn-retrain-full-002` and `slgcn-test-full-002` include their guard apps, which the per-run figures elsewhere in this report leave out.
+
+| Run ID | L4 GPU-hours (measured) | Cost, USD (billed) |
+| --- | ---: | ---: |
+| `bench-slgcn-cpu4-001` | 0.078 | 0.0882 |
+| `bench-slgcn-pack2-001` | 0.157 | 0.2251 |
+| `pose-full-001` | 37.099 | 48.4664 |
+| `train-radar-full-001` | 0.155 | 0.2330 |
+| `train-video-full-001` | 9.992 | 14.9999 |
+| `slgcn-train-full-001` | 47.427 | 53.1525 |
+| `pf-slgcn-resume-001` | 0.104 | 0.1170 |
+| `slgcn-train-full-002` | 107.748 | 120.9817 |
+| `author-slgcn-weights-check-001` | 0.418 | 0.5994 |
+| `slgcn-test-full-001` | 0.412 | 0.5909 |
+| `slgcn-isvector-check-001` | 0.170 | 0.2452 |
+| `slgcn-v1-test-001` | 0.257 | 0.3683 |
+| `predict-full-001` | 3.266 | 4.6844 |
+| `pf-slgcn-retrain-001` | 0.063 | 0.0710 |
+| `slgcn-retrain-full-001` | 58.344 | 65.6553 |
+| `pf-slgcn-all-001` | 0.067 | 0.0884 |
+| `pf-slgcn-all-002` | 0.004 | 0.0062 |
+| `slgcn-retrain-full-002` | 59.561 | 67.0644 |
+| `slgcn-test-full-002` | 0.457 | 0.6632 |
+| Total | 325.78 | 378.30 |
+
+The rest of the attempt's USD 385.81 is the USD 7.44 spent before the full runs and a few cents of CPU runs.
+
 **Released weights (evidence only, never used in place of training).**
 
 - **SL-GCN `save_models.zip`** (public, 285,817,696 bytes, SHA-256 `6f33af6b…14921e`). It holds the 20 fold checkpoints named in the test configs (each 19,550,923 bytes, dated 2025-06-07 to 06-09). They are plain state dicts with no optimizer state, so they cannot show training length. Downloaded on 2026-11-09 and kept on the results Volume (`author_weights/save_models.zip`). `author-slgcn-weights-check-001` ran them through the authors' own test configs on this attempt's keypoints: their argmax matches the authors' released `logit_slgcnn_{val,test}.csv` on every val and test sample (Pearson ≥ 0.99999), so this attempt's pose and SL-GCN data pipeline reproduces the authors' inputs. They are also the reference in `compare-slgcn-author-001` and `compare-slgcn-author-002`.

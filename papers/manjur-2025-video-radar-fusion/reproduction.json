@@ -1546,7 +1546,14 @@
         "modal_app_ids": [
           "ap-uvNxefzbZhLLqSq5dvMD60"
         ],
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 0.0775,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.0882,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-uvNxefzbZhLLqSq5dvMD60. cost_usd is the sum of the report's own cost values (L4 0.0620, CPU 0.0159, memory 0.0101, egress 0.0001). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T08:42:10Z",
@@ -1606,7 +1613,14 @@
         "modal_app_ids": [
           "ap-q5VjwGg3QQmOht2rWeZQvG"
         ],
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 0.1569,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.2251,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-q5VjwGg3QQmOht2rWeZQvG. cost_usd is the sum of the report's own cost values (L4 0.1255, CPU 0.0595, memory 0.0402). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T08:42:10Z",
@@ -1668,11 +1682,16 @@
         "modal_app_ids": [
           "ap-d1wAwlgQl62pbFOPWMGU7m"
         ],
-        "billed_usd": 48.46,
-        "billed_l4_gpu_hours": 37.1,
         "gpus_per_job": 1,
         "gpu_concurrency_note": "64 shard calls (train 32, val 12, test 20), each on its own L4 container. Peak concurrency was not recorded: 35.9 h of shard time (1,843-2,101 s per shard) and 37.1 billed L4-h within 75 min of wall time imply about 30 GPUs busy on average, so the peak was between 30 and 64.",
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 64 GPU(s) at once (peak not recorded)."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 64 GPU(s) at once (peak not recorded).",
+        "usage": {
+          "gpu_hours": 37.0986,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 48.4664,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-d1wAwlgQl62pbFOPWMGU7m. cost_usd is the sum of the report's own cost values (L4 29.6789, CPU 14.0389, memory 4.7486). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T08:58:05Z",
@@ -1736,9 +1755,14 @@
           "ap-RMmXgPSbmvvBEJ5sgoQW5D"
         ],
         "function_call_id": "fc-01M6ZREZP1QHBVQ40AE2B17X9W",
-        "billed_usd": 0.23,
-        "billed_l4_gpu_hours": 0.16,
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 0.1552,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.233,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-RMmXgPSbmvvBEJ5sgoQW5D. cost_usd is the sum of the report's own cost values (L4 0.1242, CPU 0.0294, memory 0.0795). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T08:58:05Z",
@@ -1812,10 +1836,14 @@
           "ap-FcHJZMfmoaWQPFW3f2Vaxa"
         ],
         "function_call_id": "fc-01M6ZREZJW6GQBF7DST2RQWPYD",
-        "billed_usd": 15.0,
-        "billed_l4_gpu_hours": 9.99,
-        "billing_note": "Modal hourly billing for ap-FcHJZMfmoaWQPFW3f2Vaxa, complete (08:00Z-18:00Z intervals): L4 USD 7.99, CPU 1.89, memory 5.12. Within the run's ceilings (20 GPU-h, CHF 35).",
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 9.9919,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 14.9999,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-FcHJZMfmoaWQPFW3f2Vaxa. cost_usd is the sum of the report's own cost values (L4 7.9936, CPU 1.8905, memory 5.1159). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "started_at_utc": "2026-11-09T08:58:05Z",
       "exit_code": 0,
@@ -1966,7 +1994,14 @@
         "modal_app_ids": [
           "ap-RoEhCWPKcgfyYuUagAJFVw"
         ],
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 20 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 20 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 47.4269,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 53.1525,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-RoEhCWPKcgfyYuUagAJFVw. cost_usd is the sum of the report's own cost values (L4 37.9415, CPU 9.1403, memory 6.0706). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "started_at_utc": "2026-11-09T10:18:44Z",
       "exit_code": 1,
@@ -2032,7 +2067,14 @@
           "fc-01M706JJV8ZENYYS2VRQ8ZN7Y8",
           "fc-01M706TBSGGKT3QBWAZ0HM2YYC"
         ],
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 0.1044,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.117,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-753svEgAqRUQrrt5GmkLZ4, ap-X6qrT2bImDARLlbIaAYMIB. cost_usd is the sum of the report's own cost values (L4 0.0835, CPU 0.0201, memory 0.0134). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T13:04:42Z",
@@ -2107,10 +2149,14 @@
         ],
         "function_call_id": "fc-01M7072S6W0MXTFNQST942H31S",
         "function_call_note": "One Modal function call (the starmap from slgcn_all) with 20 inputs; every fold summary carries this ID.",
-        "billed_usd": 120.98,
-        "billed_l4_gpu_hours": 107.75,
-        "billing_note": "Modal hourly billing for ap-WgJNGxPkRiwBHdgKsXXNIO, complete (12:00Z-18:00Z intervals): L4 USD 86.20 at USD 0.80/h, CPU 20.96, memory 13.81, egress 0.01. Within the run's ceilings (120 GPU-h, CHF 130).",
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 20 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 20 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 107.7483,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 120.9817,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-WgJNGxPkRiwBHdgKsXXNIO. cost_usd is the sum of the report's own cost values (L4 86.1986, CPU 20.9590, memory 13.8135, egress 0.0105). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "stop_policy_basis": "Remaining slgcn-train-full allocation after attempt 1 (170 GPU-h / CHF 185 minus USD 53.15 / 47.5 L4-h billed to ap-RoEhCWPK…, app of run slgcn-train-full-001). Estimate: 172-174 remaining epochs x ~110 s (attempt 1's measured rate) = ~5.35 h per job, ~107 L4-h and ~USD 120 for 20 jobs. Attempt-wide projection ~219 of 250 L4-h, ~USD 267 of CHF 300.",
       "started_at_utc": "2026-11-09T13:13:32Z",
@@ -2356,7 +2402,14 @@
           "ap-v3U6qDhNqQD9Lz0rOEDgdQ",
           "ap-ziw2LuE26ldTqVsgUoCJgY"
         ],
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 0.4175,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.5994,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-KtYTqoAr1PzmhOS7xtPv4j, ap-tWXhRW2UJ6h38w3cKfzUEK, ap-v3U6qDhNqQD9Lz0rOEDgdQ, ap-ziw2LuE26ldTqVsgUoCJgY. cost_usd is the sum of the report's own cost values (L4 0.3340, CPU 0.1583, memory 0.1071). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T10:19:14Z",
@@ -2451,7 +2504,14 @@
           "ap-ZZIW3lAFw6YBxMvRJAXln6"
         ],
         "modal_app_note": "val: ap-kRZVIcdB98V9PKkbq6bxw9; test: ap-ZZIW3lAFw6YBxMvRJAXln6",
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 0.412,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.5909,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-kRZVIcdB98V9PKkbq6bxw9, ap-ZZIW3lAFw6YBxMvRJAXln6. cost_usd is the sum of the report's own cost values (L4 0.3296, CPU 0.1559, memory 0.1055). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T18:52:37Z",
@@ -2718,7 +2778,14 @@
           "ap-z6PPFuSJaN002KmeKIrjJs",
           "ap-zOI7bVqEp28mH5Xwhl6PYz"
         ],
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 0.17,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.2452,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-4MG8H2KE0QH6vrxUVcMAWE, ap-a2LmLQDFjctVTmZqHOud8z, ap-ft7VYXbPQVxTPSIZZ4rqX2, ap-k11OyUoLtx9qO4Y5Sl43el, ap-kNbhQKJBRRKsKcZUQRRbmO, ap-z6PPFuSJaN002KmeKIrjJs, ap-zOI7bVqEp28mH5Xwhl6PYz. cost_usd is the sum of the report's own cost values (L4 0.1360, CPU 0.0651, memory 0.0441). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T19:15:18Z",
@@ -2850,7 +2917,14 @@
         "gpu_concurrency_limit": "At most 30 GPUs at once for this paper across all jobs (MAX_GPUS in modal_app.py); this run uses 1.",
         "modal_app_ids": [
           "ap-DsGDnHIY2oX8iMuNWkRR0R"
-        ]
+        ],
+        "usage": {
+          "gpu_hours": 0.2568,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.3683,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-DsGDnHIY2oX8iMuNWkRR0R. cost_usd is the sum of the report's own cost values (L4 0.2054, CPU 0.0972, memory 0.0657). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-10T12:12:39Z",
@@ -2947,10 +3021,14 @@
           "val": "fc-01M70V7CR5J4HHGNFY3JCMM46Y",
           "test": "fc-01M70V7CR5NVXFT3DM4WVT895K"
         },
-        "billed_usd": 4.68,
-        "billed_l4_gpu_hours": 3.27,
-        "billing_note": "Modal hourly billing for both apps (19:00Z-20:00Z intervals): L4 USD 2.61, CPU 1.24, memory 0.84.",
-        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
+        "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once.",
+        "usage": {
+          "gpu_hours": 3.2657,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 4.6844,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-x9Dtz5JLT1o95rfTAv62An, ap-QK1cTuWhLe889UDPhvoq83. cost_usd is the sum of the report's own cost values (L4 2.6126, CPU 1.2358, memory 0.8360). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T19:05:36Z",
@@ -3036,7 +3114,14 @@
         "modal_app_ids": [
           "ap-N1uXvuH3HOQygV8etRvzfs"
         ],
-        "function_call_id": "fc-01M72SHN6CAKNNSYKTFJAY69S2"
+        "function_call_id": "fc-01M72SHN6CAKNNSYKTFJAY69S2",
+        "usage": {
+          "gpu_hours": 0.0633,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.071,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-N1uXvuH3HOQygV8etRvzfs. cost_usd is the sum of the report's own cost values (L4 0.0507, CPU 0.0123, memory 0.0081). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-10T13:14:44Z",
@@ -3127,7 +3212,14 @@
           "ap-BLTNkE5vRv7KdWGHgpCoBi",
           "ap-hHzrQ1Puq2Drp6I4d9BjeG"
         ],
-        "modal_app_note": "run: ap-BLTNkE5vRv7KdWGHgpCoBi; guard: ap-hHzrQ1Puq2Drp6I4d9BjeG"
+        "modal_app_note": "run: ap-BLTNkE5vRv7KdWGHgpCoBi; guard: ap-hHzrQ1Puq2Drp6I4d9BjeG",
+        "usage": {
+          "gpu_hours": 58.3442,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 65.6553,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-BLTNkE5vRv7KdWGHgpCoBi, ap-hHzrQ1Puq2Drp6I4d9BjeG. cost_usd is the sum of the report's own cost values (L4 46.6754, CPU 11.4617, memory 7.5126, egress 0.0056). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22. The guard apps ap-hHzrQ1Puq2Drp6I4d9BjeG (CPU only) account for USD 0.0805 of the cost; earlier figures in this record exclude them."
+        }
       },
       "started_at_utc": "2026-11-10T13:20:06Z",
       "status_note": "At launch: detached; remote orchestrator; 16 tasks at 13:22Z = 15 trainings + orchestrator.",
@@ -3143,26 +3235,6 @@
         "gap_before_enforcement": "From launch (13:20:06Z) until the guard's first poll (14:21:26Z) only the 24 h function timeouts bounded the run; no ceiling could be reached in that hour (15 L4-h, ~USD 17).",
         "if_stopped": "Checkpoints persist on the results Volume (as after slgcn-train-full-001's cancellation); attempt 2 would resume with --resume under its own declared ceilings.",
         "outcome": "Not triggered: the app stopped at 19:26:10Z for the reason in observed.interruption_cause, 6.6 h before the guard's deadline; the guard returned stopped_by_guard false at 19:26:59Z."
-      },
-      "compute_billed": {
-        "usd": 65.57,
-        "l4_gpu_hours": 58.34,
-        "by_resource_usd": {
-          "L4": 46.675,
-          "CPU": 11.402,
-          "Memory": 7.492,
-          "Network Egress": 0.006
-        },
-        "l4_gpu_hours_by_hour_utc": {
-          "13": 9.91,
-          "14": 15.0,
-          "15": 15.0,
-          "16": 15.0,
-          "17": 3.0,
-          "18": 0.41,
-          "19": 0.03
-        },
-        "note": "Modal billing report (hourly), complete for ap-BLTNkE5vRv7KdWGHgpCoBi (13:00Z-19:00Z intervals of 2026-11-10; the 19:00Z hour, billed later, added USD 0.04). The guard app ap-hHzrQ1Puq2Drp6I4d9BjeG cost USD 0.08 (CPU and memory)."
       },
       "finished_at_utc": "2026-11-10T19:26:10Z",
       "exit_code": 1,
@@ -3536,7 +3608,14 @@
           "ap-pzjmIVsyVOEM59zTHq8SW1",
           "ap-qDn8F3JBNOJ64rurCsZQEk"
         ],
-        "modal_app_note": "a: ap-Lr2YCnOg2kBppcde7I1Ex5; a guard: ap-STm25ISRWjPzP5MeoLyWq8; b: ap-pzjmIVsyVOEM59zTHq8SW1; b guard: ap-qDn8F3JBNOJ64rurCsZQEk"
+        "modal_app_note": "a: ap-Lr2YCnOg2kBppcde7I1Ex5; a guard: ap-STm25ISRWjPzP5MeoLyWq8; b: ap-pzjmIVsyVOEM59zTHq8SW1; b guard: ap-qDn8F3JBNOJ64rurCsZQEk",
+        "usage": {
+          "gpu_hours": 0.0668,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.0884,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-Lr2YCnOg2kBppcde7I1Ex5, ap-STm25ISRWjPzP5MeoLyWq8, ap-pzjmIVsyVOEM59zTHq8SW1, ap-qDn8F3JBNOJ64rurCsZQEk. cost_usd is the sum of the report's own cost values (L4 0.0534, CPU 0.0229, memory 0.0120, egress 0.0000). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "started_at_utc": "2026-11-10T19:35:36Z",
       "terminal": {
@@ -3606,7 +3685,14 @@
           "ap-HCloAQefYSkttk0AAC7wL3",
           "ap-S58mAq9lznOhdNwUQirVVp"
         ],
-        "modal_app_note": "run: ap-HCloAQefYSkttk0AAC7wL3; guard: ap-S58mAq9lznOhdNwUQirVVp"
+        "modal_app_note": "run: ap-HCloAQefYSkttk0AAC7wL3; guard: ap-S58mAq9lznOhdNwUQirVVp",
+        "usage": {
+          "gpu_hours": 0.0039,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.0062,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-HCloAQefYSkttk0AAC7wL3, ap-S58mAq9lznOhdNwUQirVVp. cost_usd is the sum of the report's own cost values (L4 0.0031, CPU 0.0021, memory 0.0010, egress 0.0000). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22."
+        }
       },
       "started_at_utc": "2026-11-10T19:50:30Z",
       "terminal": {
@@ -3687,9 +3773,13 @@
         "dashboard": "https://modal.com/apps/repro-sign/$MODAL_ENV/ap-Or6VA4QMCT2DYpKBSlMDaI",
         "function_call_id": "fc-01M73GDKKWGR9FW338WS0AV6WK",
         "function_call_note": "One Modal function call (the starmap from slgcn_all) with 15 inputs; every fold summary carries this ID.",
-        "billed_usd": 66.99,
-        "billed_l4_gpu_hours": 59.56,
-        "billing_note": "Modal hourly billing for ap-Or6VA4QMCT2DYpKBSlMDaI, complete (2026-11-10 19:00Z to 2026-11-11 00:00Z intervals): L4 USD 47.65 at USD 0.80/h (L4-h by hour 19: 0.04, 20: 13.04, 21: 15.05, 22: 15.0, 23: 14.86, 00: 1.58), CPU 11.66, memory 7.68, egress 0.01. Guard app ap-0j8xcaIF5HJlInObqB6S0b USD 0.07. Within the run's ceilings (76 GPU-h, CHF 84). Group slgcn-retrain-full: USD 132.56 and 117.9 L4-h of its 135 GPU-h / CHF 150."
+        "usage": {
+          "gpu_hours": 59.561,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 67.0644,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-Or6VA4QMCT2DYpKBSlMDaI, ap-0j8xcaIF5HJlInObqB6S0b. cost_usd is the sum of the report's own cost values (L4 47.6488, CPU 11.7159, memory 7.6941, egress 0.0057). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22. The guard apps ap-0j8xcaIF5HJlInObqB6S0b (CPU only) account for USD 0.0697 of the cost; earlier figures in this record exclude them."
+        }
       },
       "started_at_utc": "2026-11-10T19:54:25Z",
       "terminal": {
@@ -3943,6 +4033,13 @@
         "dashboard": {
           "val": "https://modal.com/apps/repro-sign/$MODAL_ENV/ap-nynq8N0XPQ3WC01Xn5Qlwz",
           "test": "https://modal.com/apps/repro-sign/$MODAL_ENV/ap-UExfv7zCXLXDhLpxDRx2UE"
+        },
+        "usage": {
+          "gpu_hours": 0.457,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.6632,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-11-09 --end 2026-11-13 -r h --show-resources --json, read 2026-12-22: all rows with object_id ap-nynq8N0XPQ3WC01Xn5Qlwz, ap-UExfv7zCXLXDhLpxDRx2UE, ap-Da3df7uDyDZhOp9UeoD9ym, ap-k4s8yLlDWTTkX3o3rN0rmW. cost_usd is the sum of the report's own cost values (L4 0.3656, CPU 0.1787, memory 0.1189). GPU-hours = L4 cost / 0.80 USD/h, the L4 rate when the run was billed (0.000222 USD/s in compute_assessment.pricing; 15 L4s busy for a full hour of slgcn-retrain-full-002 give 15.0 h); billing rates listed 0.74 USD/h on 2026-12-22. The guard apps ap-Da3df7uDyDZhOp9UeoD9ym, ap-k4s8yLlDWTTkX3o3rN0rmW (CPU only) account for USD 0.0077 of the cost; earlier figures in this record exclude them."
         }
       },
       "terminal": {
