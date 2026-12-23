@@ -5313,21 +5313,75 @@
     "potential_ethical_concerns": "Queue 'no'. The organisers' SignEval 2025 summary (source signeval-2025-summary, Section 4.2) states that each of the 126 items was 'performed 205 times by a proficient signer', recorded with radar, RGB-D video and depth sensors; the Manjur paper does not describe the signer. The data was released by the organisers under CC BY-NC-SA 4.0 and the competition rules for the challenge; no new participants are involved. Gates data-kaggle-competition and data-kaggle-download-forbidden restricted access and processing to the operator's Restricted Environment ($MODAL_ENV).",
     "compute_requirements": "Queue 'N/A'. The paper states no hardware or runtime; see compute_assessment for the preflight-based estimates. This attempt used USD 385.81 and 327.9 L4 GPU-hours of Modal compute in total (compute_budget.spend_checkpoints, 2026-11-14), within ceilings of CHF 450 and 380 L4 GPU-hours."
   },
+  "author_contact_decision": {
+    "reason_code": "pending_human",
+    "detail": "The authors could settle the paper/code conflict on the final training data and the unpublished SL-GCN folds, schedule and checkpoint rule. The only contact so far, a Google Drive access request for the released radar/video weights, asked none of this. The questions have not been sent.",
+    "questions": [
+      {
+        "text": "Section 5 says each model was retrained on the full training set, but the released scripts train on held-out splits (80% for radar, 95% for video). We followed the released scripts. Which models produced Tables 1 and 3, and if they were retrained on all the data, how was training stopped?",
+        "related_ids": [
+          "published-code-over-paper-text",
+          "protocol-training-recipe"
+        ]
+      },
+      {
+        "text": "How were the five SL-GCN folds made? We assumed StratifiedKFold with 5 splits, shuffled, seed 1. Could you share the fold lists?",
+        "related_ids": [
+          "slgcn-fold-assignment"
+        ]
+      },
+      {
+        "text": "Which SL-GCN training settings did you use? We assumed SAM-SLR's: 250 epochs, base_lr 0.1, steps at 150 and 200, 20 warm-up epochs, with is_vector False for all streams. The released fold configs instead list 100 epochs, base_lr 0.01 and a step at 50.",
+        "related_ids": [
+          "slgcn-lr-schedule",
+          "slgcn-epoch-length",
+          "slgcn-training-config",
+          "slgcn-retrain-settings"
+        ]
+      },
+      {
+        "text": "How was the checkpoint of each SL-GCN fold chosen? We assumed the epoch with the best held-out top-1 accuracy.",
+        "related_ids": [
+          "slgcn-checkpoint-rule"
+        ]
+      },
+      {
+        "text": "Are \"Val Top-1\" and \"Test Top-1\" the Kaggle public and private leaderboard scores? We assumed so.",
+        "related_ids": [
+          "leaderboard-mapping"
+        ]
+      },
+      {
+        "text": "Are the per-stream scores in Table 2 computed from the mean logits of the five folds? We assumed so.",
+        "related_ids": [
+          "slgcn-per-stream-logits"
+        ]
+      },
+      {
+        "text": "Which TensorFlow/Keras versions trained the radar and video models? We used TensorFlow 2.15.1.",
+        "related_ids": [
+          "software-environment"
+        ]
+      }
+    ]
+  },
   "contacts": [
     {
-      "contact_id": "author-drive-access-request-2026-11-09",
-      "date": "2026-11-09",
-      "made_by": "operator",
-      "to": "the authors, as owners of the Google Drive folder linked from the official README for the final radar/video weights",
-      "channel": "Google Drive access request for folder 1oSWKC3bShKOiI5yynSaQuwl1nnKQfRKf (radar_final.h5, video_final.h5)",
-      "kind": "author_contact",
-      "team_s_coordinated": false,
-      "purpose": "Obtain the authors' released radar/video .h5 models as evidence only: hash them, read their optimizer state (iteration count, learning rate) to see whether they match the held-out-split scripts or a full-set retrain, and optionally check that they reproduce the committed prediction CSVs.",
-      "timing": "Made before the independent attempt finished: the full training runs (pose-full-001, train-radar-full-001, train-video-full-001) had started but were still running. AGENTS.md asks that authors be contacted only after an independent attempt (Team S data-access requests excepted); this request is recorded as an exception to that timing.",
-      "use_restriction": "Evidence only. The weights will not replace training, will not be used to produce or select any target value, and will not change the protocol (A1) or any checkpoint choice.",
-      "status": "pending as of 2026-11-14 (operator report): no reply from the authors and no access granted",
-      "what_it_changed": "Nothing as of 2026-11-14.",
-      "status_as_of": "2026-11-14"
+      "id": "author-drive-access-request-2026-11-09",
+      "kind": "author_artifact_request",
+      "party": "The paper's authors, as owners of the Google Drive folder",
+      "sent_at": "2026-11-09",
+      "sent_by_role": "study team member",
+      "purpose": "Request access to the Google Drive folder, linked from the official README, that holds the final radar and video weights (radar_final.h5, video_final.h5), as evidence only. Their optimizer state could show whether they come from the held-out-split scripts or from a full-training-set retrain.",
+      "related_ids": [
+        "published-code-over-paper-text",
+        "protocol-training-recipe"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-22",
+      "changed": null
     }
   ],
   "unrecorded_attempts": [
@@ -5912,7 +5966,10 @@
       "description": "On 2026-11-09 the operator requested access to the authors' Google Drive folder of final radar and video weights while this attempt's full runs were still in progress.",
       "requirement": "AGENTS.md, Reporting integrity: 'Contact original authors only after an independent attempt, except for Team S-coordinated data-access requests'.",
       "run_ids": [],
-      "effect": "None: as of 2026-11-14 there is no reply and no access, and any weights received are evidence only.",
+      "contact_ids": [
+        "author-drive-access-request-2026-11-09"
+      ],
+      "effect": "None: as of 2026-12-22 there is no reply and no access, and any weights received are evidence only.",
       "resolution": "Recorded as an exception to the timing in contacts[author-drive-access-request-2026-11-09]."
     },
     {
