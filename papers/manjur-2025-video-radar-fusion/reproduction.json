@@ -1150,7 +1150,7 @@
       }
     }
   ],
-  "target_ledger_note": "22 numbers: Table 1 (2 systems x val/test), Table 2 (5 x val/test), Table 3 (4 x val/test). All are the authors' own systems evaluated on the challenge splits; none is copied from earlier work (queue copied_scores 'no', confirmed against the tables and text). The Section 5 internal 80/20-split values (88.18, 89.68, 92.50, 90.70, 95.83) are out of scope by the operator's assignment. Targets carry no terminal result yet: the attempt is paused before any experiment.",
+  "target_ledger_note": "22 numbers: Table 1 (2 systems x val/test), Table 2 (5 x val/test), Table 3 (4 x val/test). All are the authors' own systems evaluated on the challenge splits; none is copied from earlier work (queue copied_scores 'no', confirmed against the tables and text). The Section 5 internal 80/20-split values (88.18, 89.68, 92.50, 90.70, 95.83) are out of scope by the operator's assignment.",
   "runs": [
     {
       "run_id": "audit-author-logits-001",
