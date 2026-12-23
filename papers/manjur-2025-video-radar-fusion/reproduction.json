@@ -19,6 +19,18 @@
         "The kaggle-score-001 driver log records each Kaggle submission the agent made on 2026-11-14."
       ],
       "effort_setting": "xhigh"
+    },
+    {
+      "agent_id": "claude-opus-5-6-claude-code",
+      "model": "Claude Opus 5.6",
+      "model_id": "claude-opus-5-6",
+      "harness": "Claude Code",
+      "harness_version": "2.1.355",
+      "scope": "Report maintenance to contract v3.1.0 on 2026-12-22 and 2026-12-23: merged main, re-imported the assignment as a queue_record from the original export, moved app IDs to modal_app_ids, recorded compute.usage from the Modal billing report, and recorded author_contact_decision and contacts with draft questions. Ran no experiment and changed no target value or status.",
+      "evidence": [
+        "Session system context identifies the model as Opus 5.6 with model ID claude-opus-5-6 running in Claude Code.",
+        "Application version: the session transcript, written by the running client, records version 2.1.355; `claude --version` returned 2.1.356 on 2026-12-23, which is the CLI installed on disk."
+      ]
     }
   ],
   "assignment": {
