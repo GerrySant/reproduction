@@ -427,6 +427,8 @@ What the logit audit found:
 
 Input sanity was also checked. The µ-D PNGs are 128 × 128 JET images and the video `.h5` volumes are 64 × 96 × 96; for both modalities, within-class distances are below between-class distances.
 
+**Shortened app IDs.** `modal_app_ids` lists only a run's own apps, guards included. Where a run named another run's app, `reproduction.json` now shows a shortened ID with its owner: the `command` of `pf-guard-001`, `pf-guard-002` and `pf-guard-sync-001`, `observed` of `pf-guard-sync-001`, and `stop_policy_basis` of `slgcn-train-full-002`. In `pf-guard-tasks-001`, `command` and `observed` show a shortened dummy ID that never named an app. The commands ran with the full IDs, which are in `modal_app_ids` of `slgcn-retrain-full-001` and `slgcn-train-full-001`.
+
 ### Compute decisions, spend and released weights
 
 **Compute decision (gate `compute-full-plan`, resolved 2026-11-09).** The operator authorized A1 under attempt-wide ceilings of **CHF 300 total Modal spend and 250 L4 GPU-hours**. Both include the pose extraction and the preflights already run. The basis is that no plan-specific #repro-sign-team-r discussion has taken place yet, but on 2026-10-29 the project lead stated that Modal spending was well below budget and relaxed the spending restriction; the operator authorizes the ceiling on that basis as the responsible human reproducer. The conditions are:

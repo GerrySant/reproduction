@@ -1238,9 +1238,11 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-jHEqJOQRwyJ3qLTrWhKgDy",
+        "modal_app_ids": [
+          "ap-jHEqJOQRwyJ3qLTrWhKgDy"
+        ],
         "image": "debian_slim python 3.11 + unzip + kaggle==2.2.4, kagglesdk==0.1.38, six==1.17.0",
-        "dashboard_note": "Dashboard URL omitted because it embeds the environment name; locate the run by modal_app_id in $MODAL_ENV."
+        "dashboard_note": "Dashboard URL omitted because it embeds the environment name; locate the run by modal_app_ids in $MODAL_ENV."
       },
       "attempt_note": "Declared before launch with max_attempts 4 (initial attempt plus up to three transient-network retries). Lowered to 1 after the failure was classified license_access, for which the stopping contract allows no retry.",
       "exit_code": 1,
@@ -1301,7 +1303,9 @@
           }
         },
         "image": "debian_slim python 3.11 + unzip + kaggle==2.2.4, kagglesdk==0.1.38, six==1.17.0",
-        "modal_app_id": "ap-7rb6LQj5t7fDmGgT4xQ6U2"
+        "modal_app_ids": [
+          "ap-7rb6LQj5t7fDmGgT4xQ6U2"
+        ]
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-06T11:54:58Z",
@@ -1364,7 +1368,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-9fCGZ5JeXsOCqraKs431Ya"
+        "modal_app_ids": [
+          "ap-9fCGZ5JeXsOCqraKs431Ya"
+        ]
       },
       "exit_code": 1,
       "started_at_utc": "2026-11-06T12:35:20Z",
@@ -1421,7 +1427,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-J44QCOXkIvGSqzEUgAmJXy"
+        "modal_app_ids": [
+          "ap-J44QCOXkIvGSqzEUgAmJXy"
+        ]
       },
       "artifact_ids": [],
       "exit_code": 0,
@@ -1477,7 +1485,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-5TUZmoXqHdqrR28m356W7C"
+        "modal_app_ids": [
+          "ap-5TUZmoXqHdqrR28m356W7C"
+        ]
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-06T12:35:20Z",
@@ -1533,7 +1543,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-uvNxefzbZhLLqSq5dvMD60",
+        "modal_app_ids": [
+          "ap-uvNxefzbZhLLqSq5dvMD60"
+        ],
         "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
       },
       "exit_code": 0,
@@ -1591,7 +1603,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-q5VjwGg3QQmOht2rWeZQvG",
+        "modal_app_ids": [
+          "ap-q5VjwGg3QQmOht2rWeZQvG"
+        ],
         "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
       },
       "exit_code": 0,
@@ -1651,7 +1665,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-d1wAwlgQl62pbFOPWMGU7m",
+        "modal_app_ids": [
+          "ap-d1wAwlgQl62pbFOPWMGU7m"
+        ],
         "billed_usd": 48.46,
         "billed_l4_gpu_hours": 37.1,
         "gpus_per_job": 1,
@@ -1716,7 +1732,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-RMmXgPSbmvvBEJ5sgoQW5D",
+        "modal_app_ids": [
+          "ap-RMmXgPSbmvvBEJ5sgoQW5D"
+        ],
         "function_call_id": "fc-01M6ZREZP1QHBVQ40AE2B17X9W",
         "billed_usd": 0.23,
         "billed_l4_gpu_hours": 0.16,
@@ -1790,7 +1808,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-FcHJZMfmoaWQPFW3f2Vaxa",
+        "modal_app_ids": [
+          "ap-FcHJZMfmoaWQPFW3f2Vaxa"
+        ],
         "function_call_id": "fc-01M6ZREZJW6GQBF7DST2RQWPYD",
         "billed_usd": 15.0,
         "billed_l4_gpu_hours": 9.99,
@@ -1872,7 +1892,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-4pPP6ZtQDRUTCxvQYRwBdN"
+        "modal_app_ids": [
+          "ap-4pPP6ZtQDRUTCxvQYRwBdN"
+        ]
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-09T10:13:59Z",
@@ -1941,7 +1963,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-RoEhCWPKcgfyYuUagAJFVw",
+        "modal_app_ids": [
+          "ap-RoEhCWPKcgfyYuUagAJFVw"
+        ],
         "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 20 GPU(s) at once."
       },
       "started_at_utc": "2026-11-09T10:18:44Z",
@@ -2078,7 +2102,9 @@
           }
         },
         "orchestrator": "slgcn_all as a remote Modal function (0.25 CPU, 512 MiB) instead of a local entrypoint",
-        "modal_app_id": "ap-WgJNGxPkRiwBHdgKsXXNIO",
+        "modal_app_ids": [
+          "ap-WgJNGxPkRiwBHdgKsXXNIO"
+        ],
         "function_call_id": "fc-01M7072S6W0MXTFNQST942H31S",
         "function_call_note": "One Modal function call (the starmap from slgcn_all) with 20 inputs; every fold summary carries this ID.",
         "billed_usd": 120.98,
@@ -2086,7 +2112,7 @@
         "billing_note": "Modal hourly billing for ap-WgJNGxPkRiwBHdgKsXXNIO, complete (12:00Z-18:00Z intervals): L4 USD 86.20 at USD 0.80/h, CPU 20.96, memory 13.81, egress 0.01. Within the run's ceilings (120 GPU-h, CHF 130).",
         "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 20 GPU(s) at once."
       },
-      "stop_policy_basis": "Remaining slgcn-train-full allocation after attempt 1 (170 GPU-h / CHF 185 minus USD 53.15 / 47.5 L4-h billed to ap-RoEhCWPKcgfyYuUagAJFVw). Estimate: 172-174 remaining epochs x ~110 s (attempt 1's measured rate) = ~5.35 h per job, ~107 L4-h and ~USD 120 for 20 jobs. Attempt-wide projection ~219 of 250 L4-h, ~USD 267 of CHF 300.",
+      "stop_policy_basis": "Remaining slgcn-train-full allocation after attempt 1 (170 GPU-h / CHF 185 minus USD 53.15 / 47.5 L4-h billed to ap-RoEhCWPK…, app of run slgcn-train-full-001). Estimate: 172-174 remaining epochs x ~110 s (attempt 1's measured rate) = ~5.35 h per job, ~107 L4-h and ~USD 120 for 20 jobs. Attempt-wide projection ~219 of 250 L4-h, ~USD 267 of CHF 300.",
       "started_at_utc": "2026-11-09T13:13:32Z",
       "resume_points": "All 20 jobs resumed from their own last checkpoint with an eval record; each loaded with 342 tensors, none unusable: start epoch 76 (bm0, bone0-4, jm2, jm3, joint0-2), 77 (bm2, bm3, jm0, jm1, joint3), 78 (bm1, bm4, jm4, joint4) of 0-249.",
       "exit_code": 0,
@@ -2420,10 +2446,11 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_ids": {
-          "val": "ap-kRZVIcdB98V9PKkbq6bxw9",
-          "test": "ap-ZZIW3lAFw6YBxMvRJAXln6"
-        },
+        "modal_app_ids": [
+          "ap-kRZVIcdB98V9PKkbq6bxw9",
+          "ap-ZZIW3lAFw6YBxMvRJAXln6"
+        ],
+        "modal_app_note": "val: ap-kRZVIcdB98V9PKkbq6bxw9; test: ap-ZZIW3lAFw6YBxMvRJAXln6",
         "gpu_concurrency_limit": "Predates the 30-GPU limit for this paper (set 2026-11-10); this run used up to 1 GPU(s) at once."
       },
       "exit_code": 0,
@@ -2821,7 +2848,9 @@
           }
         },
         "gpu_concurrency_limit": "At most 30 GPUs at once for this paper across all jobs (MAX_GPUS in modal_app.py); this run uses 1.",
-        "modal_app_id": "ap-DsGDnHIY2oX8iMuNWkRR0R"
+        "modal_app_ids": [
+          "ap-DsGDnHIY2oX8iMuNWkRR0R"
+        ]
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-10T12:12:39Z",
@@ -2909,10 +2938,11 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_ids": {
-          "val": "ap-x9Dtz5JLT1o95rfTAv62An",
-          "test": "ap-QK1cTuWhLe889UDPhvoq83"
-        },
+        "modal_app_ids": [
+          "ap-x9Dtz5JLT1o95rfTAv62An",
+          "ap-QK1cTuWhLe889UDPhvoq83"
+        ],
+        "modal_app_note": "val: ap-x9Dtz5JLT1o95rfTAv62An; test: ap-QK1cTuWhLe889UDPhvoq83",
         "function_call_ids": {
           "val": "fc-01M70V7CR5J4HHGNFY3JCMM46Y",
           "test": "fc-01M70V7CR5NVXFT3DM4WVT895K"
@@ -3003,7 +3033,9 @@
           }
         },
         "gpu_concurrency_limit": "At most 30 GPUs at once for this paper across all jobs (MAX_GPUS); this run uses 1.",
-        "modal_app_id": "ap-N1uXvuH3HOQygV8etRvzfs",
+        "modal_app_ids": [
+          "ap-N1uXvuH3HOQygV8etRvzfs"
+        ],
         "function_call_id": "fc-01M72SHN6CAKNNSYKTFJAY69S2"
       },
       "exit_code": 0,
@@ -3091,7 +3123,11 @@
         },
         "orchestrator": "slgcn_all as a remote Modal function (0.25 CPU, 512 MiB) instead of a local entrypoint",
         "gpu_concurrency_limit": "At most 30 GPUs at once for this paper across all jobs (MAX_GPUS; slgcn_all asserts <= 30 jobs); this run uses 15, and no other GPU job runs alongside it, so the limit does not lengthen wall time.",
-        "modal_app_id": "ap-BLTNkE5vRv7KdWGHgpCoBi"
+        "modal_app_ids": [
+          "ap-BLTNkE5vRv7KdWGHgpCoBi",
+          "ap-hHzrQ1Puq2Drp6I4d9BjeG"
+        ],
+        "modal_app_note": "run: ap-BLTNkE5vRv7KdWGHgpCoBi; guard: ap-hHzrQ1Puq2Drp6I4d9BjeG"
       },
       "started_at_utc": "2026-11-10T13:20:06Z",
       "status_note": "At launch: detached; remote orchestrator; 16 tasks at 13:22Z = 15 trainings + orchestrator.",
@@ -3184,7 +3220,7 @@
       "kind": "preflight",
       "purpose": "Test the stop-policy guard before relying on it: guard A (throwaway, deadline 23:59Z, target the retrain app) runs as its own app; guard B targets guard A's app with a deadline about 90 s ahead and must stop it from inside a Modal container and then return. CPU only; the retrain is not touched.",
       "target_ids_supported": [],
-      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-BLTNkE5vRv7KdWGHgpCoBi --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" (guard A); then .agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-YaLrImQWdR3IdIrUpX8Oax --deadline-utc 2026-11-10T14:03:47Z --env-name \"$MODAL_ENV\" --poll-seconds 20 (guard B)",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-BLTNkE5v… (app of run slgcn-retrain-full-001) --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" (guard A); then .agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-YaLrImQWdR3IdIrUpX8Oax --deadline-utc 2026-11-10T14:03:47Z --env-name \"$MODAL_ENV\" --poll-seconds 20 (guard B)",
       "recording": {
         "mode": "contemporaneous",
         "source_record_sha256": null,
@@ -3219,10 +3255,11 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_ids": {
-          "guard_A": "ap-YaLrImQWdR3IdIrUpX8Oax",
-          "guard_B": "ap-yCqi4Bx0YJnwdSIJadi5yX"
-        }
+        "modal_app_ids": [
+          "ap-YaLrImQWdR3IdIrUpX8Oax",
+          "ap-yCqi4Bx0YJnwdSIJadi5yX"
+        ],
+        "modal_app_note": "guard A: ap-YaLrImQWdR3IdIrUpX8Oax; guard B: ap-yCqi4Bx0YJnwdSIJadi5yX"
       },
       "exit_code": 1,
       "started_at_utc": "2026-11-10T14:02:04Z",
@@ -3251,7 +3288,7 @@
       "kind": "preflight",
       "purpose": "Repeat of pf-guard-001 with the gRPC-based guard: test the stop-policy guard before relying on it: guard A (throwaway, deadline 23:59Z, target the retrain app) runs as its own app; guard B targets guard A's app with a deadline about 90 s ahead and must stop it from inside a Modal container and then return. CPU only; the retrain is not touched.",
       "target_ids_supported": [],
-      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-BLTNkE5vRv7KdWGHgpCoBi --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" (guard A); then .agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-mbZVaa4czmOoDRbkSUPNi0 --deadline-utc 2026-11-10T14:17:53Z --env-name \"$MODAL_ENV\" --poll-seconds 15 (guard B); guard B was wrapped in `timeout 400`, which macOS lacks, so it never launched",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-BLTNkE5v… (app of run slgcn-retrain-full-001) --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" (guard A); then .agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-mbZVaa4czmOoDRbkSUPNi0 --deadline-utc 2026-11-10T14:17:53Z --env-name \"$MODAL_ENV\" --poll-seconds 15 (guard B); guard B was wrapped in `timeout 400`, which macOS lacks, so it never launched",
       "recording": {
         "mode": "contemporaneous",
         "source_record_sha256": null,
@@ -3286,9 +3323,10 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_ids": {
-          "guard_A": "ap-mbZVaa4czmOoDRbkSUPNi0"
-        }
+        "modal_app_ids": [
+          "ap-mbZVaa4czmOoDRbkSUPNi0"
+        ],
+        "modal_app_note": "guard A: ap-mbZVaa4czmOoDRbkSUPNi0"
       },
       "exit_code": 1,
       "started_at_utc": "2026-11-10T14:13:49Z",
@@ -3316,7 +3354,7 @@
       "kind": "preflight",
       "purpose": "Test of the synchronizer-based guard (after pf-guard-001/002): guard A (throwaway, deadline 23:59Z, target the retrain app) runs as its own app; guard B targets guard A's app with a deadline about 60 s ahead and must stop it from inside a Modal container and then return. CPU only; the retrain is not touched.",
       "target_ids_supported": [],
-      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-BLTNkE5vRv7KdWGHgpCoBi --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" (guard A); then .agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-C2FDQavGG6259TtmVubuq6 --deadline-utc 2026-11-10T14:20:42Z --env-name \"$MODAL_ENV\" --poll-seconds 15 (guard B)",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-BLTNkE5v… (app of run slgcn-retrain-full-001) --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" (guard A); then .agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-C2FDQavGG6259TtmVubuq6 --deadline-utc 2026-11-10T14:20:42Z --env-name \"$MODAL_ENV\" --poll-seconds 15 (guard B)",
       "recording": {
         "mode": "contemporaneous",
         "source_record_sha256": null,
@@ -3351,10 +3389,11 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_ids": {
-          "guard_A": "ap-C2FDQavGG6259TtmVubuq6",
-          "guard_B": "ap-NcIrNjeO2jaqUr3N3cyc5r"
-        }
+        "modal_app_ids": [
+          "ap-C2FDQavGG6259TtmVubuq6",
+          "ap-NcIrNjeO2jaqUr3N3cyc5r"
+        ],
+        "modal_app_note": "guard A: ap-C2FDQavGG6259TtmVubuq6; guard B: ap-NcIrNjeO2jaqUr3N3cyc5r"
       },
       "exit_code": 0,
       "started_at_utc": "2026-11-10T14:19:33Z",
@@ -3363,12 +3402,12 @@
       "observed": {
         "guard_A_first_poll": {
           "at": "2026-11-10T14:19:41Z",
-          "target": "ap-BLTNkE5vRv7KdWGHgpCoBi",
+          "target": "ap-BLTNkE5v… (app of run slgcn-retrain-full-001)",
           "state": "running (2)",
           "tasks": 16
         },
         "guard_B": "polled guard A every 15 s; at its deadline 14:20:42Z requested AppStop; observed A stopped at 14:20:57Z; returned {stopped_by_guard: true} and exited 0 at 14:20:59Z",
-        "retrain_untouched": "ap-BLTNkE5vRv7KdWGHgpCoBi still running with 16 tasks after the test"
+        "retrain_untouched": "ap-BLTNkE5v… (app of run slgcn-retrain-full-001) still running with 16 tasks after the test"
       },
       "terminal": {
         "state": "succeeded",
@@ -3387,7 +3426,7 @@
       "kind": "preflight",
       "purpose": "Test of the guard's new task-count limit (max_tasks), added after slgcn-retrain-full-001: guard A (throwaway; target a nonexistent app id, deadline 23:59Z, so it keeps polling) runs as its own app with 1 task; guard B targets A with a far deadline and --max-tasks 0, and must stop A after two consecutive polls over the limit and then return. CPU only.",
       "target_ids_supported": [],
-      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-000000000000000000none --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" (guard A); then .agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-mMmsizJm83aB4zBOZjgOIB --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" --poll-seconds 15 --max-tasks 0 (guard B)",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-0000…none (dummy ID, no such app) --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" (guard A); then .agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --env \"$MODAL_ENV\" papers/manjur-2025-video-radar-fusion/scripts/modal_app.py::guard --target-app ap-mMmsizJm83aB4zBOZjgOIB --deadline-utc 2026-11-10T23:59:00Z --env-name \"$MODAL_ENV\" --poll-seconds 15 --max-tasks 0 (guard B)",
       "recording": {
         "mode": "contemporaneous",
         "source_record_sha256": null,
@@ -3422,10 +3461,11 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_ids": {
-          "guard_A": "ap-mMmsizJm83aB4zBOZjgOIB",
-          "guard_B": "ap-X7IdLTuAIpffR86FjfJhHh"
-        }
+        "modal_app_ids": [
+          "ap-mMmsizJm83aB4zBOZjgOIB",
+          "ap-X7IdLTuAIpffR86FjfJhHh"
+        ],
+        "modal_app_note": "guard A: ap-mMmsizJm83aB4zBOZjgOIB; guard B: ap-X7IdLTuAIpffR86FjfJhHh"
       },
       "started_at_utc": "2026-11-10T19:33:39Z",
       "terminal": {
@@ -3440,7 +3480,7 @@
       "exit_code": 0,
       "artifact_ids": [],
       "observed": {
-        "guard_A": "first poll 19:33:48Z: target ap-000000000000000000none missing, 1 task (itself); kept polling as intended",
+        "guard_A": "first poll 19:33:48Z: target ap-0000…none (dummy ID, no such app) missing, 1 task (itself); kept polling as intended",
         "guard_B": "polled A every 15 s: 19:33:57Z and 19:34:13Z both 1 task > 0; requested AppStop at 19:34:13Z with cause '1 tasks > 0'; observed A stopped at 19:34:28Z; returned {stopped_by_guard: true} and exited 0 at 19:34:34Z",
         "guard_A_exit": "client exit 1 at 19:34:18Z (stopped from outside, as intended)"
       }
@@ -3490,12 +3530,13 @@
           }
         },
         "gpu_concurrency_limit": "At most 30 GPUs at once for this paper across all jobs (MAX_GPUS); this run uses 1.",
-        "modal_app_ids": {
-          "a": "ap-Lr2YCnOg2kBppcde7I1Ex5",
-          "a_guard": "ap-STm25ISRWjPzP5MeoLyWq8",
-          "b": "ap-pzjmIVsyVOEM59zTHq8SW1",
-          "b_guard": "ap-qDn8F3JBNOJ64rurCsZQEk"
-        }
+        "modal_app_ids": [
+          "ap-Lr2YCnOg2kBppcde7I1Ex5",
+          "ap-STm25ISRWjPzP5MeoLyWq8",
+          "ap-pzjmIVsyVOEM59zTHq8SW1",
+          "ap-qDn8F3JBNOJ64rurCsZQEk"
+        ],
+        "modal_app_note": "a: ap-Lr2YCnOg2kBppcde7I1Ex5; a guard: ap-STm25ISRWjPzP5MeoLyWq8; b: ap-pzjmIVsyVOEM59zTHq8SW1; b guard: ap-qDn8F3JBNOJ64rurCsZQEk"
       },
       "started_at_utc": "2026-11-10T19:35:36Z",
       "terminal": {
@@ -3561,10 +3602,11 @@
           }
         },
         "gpu_concurrency_limit": "At most 30 GPUs at once for this paper across all jobs (MAX_GPUS); this run uses 1.",
-        "modal_app_ids": {
-          "run": "ap-HCloAQefYSkttk0AAC7wL3",
-          "guard": "ap-S58mAq9lznOhdNwUQirVVp"
-        }
+        "modal_app_ids": [
+          "ap-HCloAQefYSkttk0AAC7wL3",
+          "ap-S58mAq9lznOhdNwUQirVVp"
+        ],
+        "modal_app_note": "run: ap-HCloAQefYSkttk0AAC7wL3; guard: ap-S58mAq9lznOhdNwUQirVVp"
       },
       "started_at_utc": "2026-11-10T19:50:30Z",
       "terminal": {
@@ -3637,7 +3679,11 @@
         },
         "gpu_concurrency_limit": "At most 30 GPUs at once for this paper across all jobs (MAX_GPUS); this run uses 15 and nothing else runs on GPU meanwhile.",
         "orchestrator": "slgcn_all: 0.25 core, 512 MiB, nonpreemptible (billed at 3x the CPU/memory list rate)",
-        "modal_app_id": "ap-Or6VA4QMCT2DYpKBSlMDaI",
+        "modal_app_ids": [
+          "ap-Or6VA4QMCT2DYpKBSlMDaI",
+          "ap-0j8xcaIF5HJlInObqB6S0b"
+        ],
+        "modal_app_note": "run: ap-Or6VA4QMCT2DYpKBSlMDaI; guard: ap-0j8xcaIF5HJlInObqB6S0b",
         "dashboard": "https://modal.com/apps/repro-sign/$MODAL_ENV/ap-Or6VA4QMCT2DYpKBSlMDaI",
         "function_call_id": "fc-01M73GDKKWGR9FW338WS0AV6WK",
         "function_call_note": "One Modal function call (the starmap from slgcn_all) with 15 inputs; every fold summary carries this ID.",
@@ -3887,10 +3933,13 @@
           }
         },
         "gpu_concurrency_limit": "At most 30 GPUs at once for this paper across all jobs (MAX_GPUS); this run uses 2 and nothing else runs on GPU meanwhile.",
-        "modal_app_ids": {
-          "val": "ap-nynq8N0XPQ3WC01Xn5Qlwz",
-          "test": "ap-UExfv7zCXLXDhLpxDRx2UE"
-        },
+        "modal_app_ids": [
+          "ap-nynq8N0XPQ3WC01Xn5Qlwz",
+          "ap-UExfv7zCXLXDhLpxDRx2UE",
+          "ap-Da3df7uDyDZhOp9UeoD9ym",
+          "ap-k4s8yLlDWTTkX3o3rN0rmW"
+        ],
+        "modal_app_note": "val: ap-nynq8N0XPQ3WC01Xn5Qlwz; test: ap-UExfv7zCXLXDhLpxDRx2UE; val guard: ap-Da3df7uDyDZhOp9UeoD9ym; test guard: ap-k4s8yLlDWTTkX3o3rN0rmW",
         "dashboard": {
           "val": "https://modal.com/apps/repro-sign/$MODAL_ENV/ap-nynq8N0XPQ3WC01Xn5Qlwz",
           "test": "https://modal.com/apps/repro-sign/$MODAL_ENV/ap-UExfv7zCXLXDhLpxDRx2UE"
@@ -4279,7 +4328,9 @@
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
         },
-        "modal_app_id": "ap-5hTUUPM8s2kmI5QJrix2Sb",
+        "modal_app_ids": [
+          "ap-5hTUUPM8s2kmI5QJrix2Sb"
+        ],
         "dashboard": "https://modal.com/apps/repro-sign/$MODAL_ENV/ap-5hTUUPM8s2kmI5QJrix2Sb"
       },
       "terminal": {
