@@ -102,14 +102,19 @@ the [`repro-sign`](https://huggingface.co/repro-sign) organization on Hugging Fa
 ## Also in this repository
 
 - **[`Dockerfile`](Dockerfile)** — the shared GPU base image
-  (`ghcr.io/sign-language-processing/reproduction:latest`): NVIDIA NGC PyTorch, FFmpeg, decord,
-  `simple-video-utils`. Most reproductions start `FROM` it.
+  (`ghcr.io/sign-language-processing/reproduction`): NVIDIA NGC PyTorch, FFmpeg, decord,
+  `simple-video-utils`. Reproductions that use it pin it by digest; see `AGENTS.md`.
 - **[`libraries/`](libraries)** — hard-won build notes for dependencies that routinely break
   (decord, FFmpeg, flash-attn). Read these before changing an environment.
 - **[`.agents/skills/reproduce-paper/`](.agents/skills/reproduce-paper)** — the agent workflow:
   candidate ingestion, the Modal wrapper, stopping criteria, and record templates.
 - **[`CONTRIBUTING.md`](CONTRIBUTING.md)** — how to prepare a reproduction PR and how to review
   one.
+- **[`docs/`](docs)** — an interactive guide to the structure of `reproduction.json`: its
+  sections, ID references, required fields and status rules. Served at
+  <https://repro-sign.github.io/reproduction/repro-sign-json-anatomy.html>.
+  After changing the contract, update `docs/sections.json` and rebuild with
+  `python3 docs/build_json_anatomy.py`.
 - **`repositories/`** — pre-study Dockerfiles for third-party repos, kept for reference. Not a
   template for new work.
 

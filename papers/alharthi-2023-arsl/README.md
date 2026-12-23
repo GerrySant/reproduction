@@ -1,5 +1,7 @@
 # Arabic sign language recognition reproduction
 
+**Paper ID:** `4982792cd3441ab3dbcc93761e3a1778b92a433f`
+
 Alharthi and Alzahrani, *Vision Transformers and Transfer Learning Approaches for Arabic Sign Language Recognition*. Applied Sciences, 2023. [Paper](https://doi.org/10.3390/app132111625).
 
 **Preference level:** 3
@@ -67,17 +69,20 @@ The paper defines MSE but reports losses as high as 17.744, which probability-sp
 | `pretrained-checkpoints` | `guess` | Exact pretrained checkpoints and ViT variant. | Model families only; ViT variants "ViT_b16 and ViT_132", BiT "BiT-m-r50x1 and BiT-m-r50x3", Swin "SwinV2Tiny256" | Pinned ImageNet weights; ImageNet-21k BiT-M; ImageNet-21k+ImageNet-2012 ViT weights. Interpret `ViT_132` as ViT-L/32. |  |  |  |  |  |  |  |  |
 | `input-processing` | `guess` | Input processing. | "ArSL images with three RGB color channels were resized to 224 × 224 pixels" (§3.3, for the CNN models) | Convert to grayscale and repeat into RGB; bilinear resize to 224×224, or 256×256 for Swin; backbone-specific normalization. |  |  |  |  |  |  |  | `arasl2018` |
 | `cnn3-architecture` | `guess` | CNN-3 architecture details. | Table 4, CNN-3V4: filters 256, 126, 64, 62, 16; 3 × 3 convolutions; 2 × 2 max pooling; "+1 batch normalization, 1 dropout"; leaky ReLU | Table 4's V4 filters: 256, 126, 64, 62, 16. Same-padded 3×3 convolutions, valid 2×2 pooling, LeakyReLU 0.01, batch normalization after the last convolution, dropout 0.5 and Dense(128), which Table 4 does not list (see Implementation differences). |  |  |  |  |  | `classifier-head` |  |  |
-| `cnn-augmentation` | `guess` | CNN augmentation. | "random rotation with 0.2 degrees and random horizontal and vertical flipping" (§3.3) | Horizontal/vertical flips and rotation within ±0.2 degrees. No random augmentation for transfer models. | Literal reading of "0.2 degrees" (scripts/models.py: RandomRotation(0.2/360.)) | If the paper's 0.2 is the Keras RandomRotation factor, the intended range is ±0.2 × 360° = ±72°; the literal reading makes rotation negligible |  |  |  |  |  |  |
+| `cnn-augmentation` | `guess` | CNN augmentation. | "random rotation with 0.2 degrees and random horizontal and vertical flipping" (§3.3) | Horizontal/vertical flips and rotation within ±0.2 degrees. No random augmentation for transfer models. | Literal reading of "0.2 degrees" (scripts/models.py: RandomRotation(0.2/360.)) | If the paper's 0.2 is the Keras RandomRotation factor, the intended range is ±0.2 × 360° = ±72°; the literal reading makes rotation negligible |  | Reviewed 2026-11-20 (#108): probably the Keras RandomRotation factor 0.2 (±72°) mistyped as degrees. The literal reading is kept and CNN-3 is not re-run, because the reviewer judged the effect on the conclusions immaterial. |  |  |  |  |
 | `loss-and-metrics` | `guess` | Loss and multiclass metric definitions. | Loss defined as MSE, 1/N ∑(ypred − ytrue)² (§4.4), while reported losses reach 17.744 (VGG19, Table 7); precision, recall, F1 and AUC given as binary formulas with no averaging rule | Train with cross-entropy; report cross-entropy and probability MSE separately. Use argmax accuracy, macro precision/recall/F1 and macro one-vs-rest AUC. |  |  |  |  |  |  |  |  |
 | `checkpoint-and-precision` | `guess` | Checkpoint selection and precision. | Not stated | Report epoch one and the final epoch, without best-score selection. Float32 with TensorFlow's default TF32 enabled. |  |  |  |  |  |  |  |  |
 
 ## Noncompliance
 
-None.
+| ID | Description | Requirement | Run IDs | Effect | Resolution |
+| --- | --- | --- | --- | --- | --- |
+| `hf-cache-setup-not-recorded` | The run entry does not record whether huggingface-cache was mounted or the HF variables set, and it names no source hash that matches a retained version of its Modal app, so the setup cannot be checked. The one committed version of scripts/modal_app.py mounts the cache and sets both variables for prepare, but it is not known to be the code that ran. | AGENTS.md, Shared Hugging Face cache: every Modal reproduction run mounts huggingface-cache at /cache/huggingface with HF_HOME and HF_HUB_CACHE set. | `prepare-split` | Cache reuse only; the run's outputs do not depend on it. |  |
+| `hf-cache-not-mounted` | scripts/base_probe.py mounts no Volume, so this probe of the shared base image ran without huggingface-cache. | AGENTS.md, Shared Hugging Face cache: every Modal reproduction run mounts huggingface-cache at /cache/huggingface with HF_HOME and HF_HUB_CACHE set. | `base-image-probe` | None on results: the probe downloads nothing from Hugging Face. |  |
 
 ## Execution and evidence
 
-Runs used A100 GPUs on Modal, with up to four models training concurrently. Eight interrupted jobs resumed from verified checkpoints. The conservative total is **13.76 GPU-hours**, including preflights and interruptions, within the approved 22.33-hour ceiling. Actual billed cost was not retrieved.
+Runs used A100 GPUs on Modal, with up to four models training concurrently. Eight interrupted jobs resumed from verified checkpoints. Modal billing for the retained runs' apps totals **13.57 GPU-hours** and **USD 37.10**, including preflights and interruptions, within the approved 22.33-hour ceiling. Billing charged the A100-40GB rate.
 
 All 250 epoch evaluations were retained. We independently recomputed seven metrics from each model's first and final predictions: all 224 values matched within floating-point precision. Checkpoint recovery preserved earlier epoch artifacts byte-for-byte.
 
@@ -94,3 +99,11 @@ To validate the report locally:
 ```bash
 python3 .agents/skills/reproduce-paper/scripts/validate_reproduction.py papers/alharthi-2023-arsl
 ```
+
+## Author and team contact
+
+Decision: `contacted`. The corresponding author was asked for the code and the three details judged most important.
+
+Contacts:
+
+- `author-questions-1` (post-attempt clarification, sent 2026-12-17 by a study team member to the paper's corresponding author): a request for the original code, plus three questions: the optimizer, learning rate, schedule, batch size and trained layers; whether "random rotation with 0.2 degrees" means ±0.2° or the Keras factor 0.2 (±72°); and which loss produced Table 7's values, and whether precision, recall and F1 were macro-averaged.

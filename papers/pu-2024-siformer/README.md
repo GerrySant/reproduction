@@ -1,8 +1,10 @@
 # Siformer: comparative conclusion reproduced
 
+**Paper ID:** `d4719e6c4d9e7031bba559ad7e9a0fd84082194b`
+
 Muxin Pu, Mei Kuan Lim and Chun Yong Chong. *Siformer: Feature-isolated Transformer for Efficient Skeleton-based Sign Language Recognition*. ACM Multimedia 2024. [DOI](https://doi.org/10.1145/3664647.3681578) · [Paper, arXiv v1](https://arxiv.org/abs/2503.20436v1) · [Official code](https://github.com/mpuu00001/Siformer).
 
-Paper ID: `d4719e6c4d9e7031bba559ad7e9a0fd84082194b`. Attempt date: 2026-10-01. Scientific review: 2026-10-02.
+Attempt date: 2026-10-01. Scientific review: 2026-10-02.
 
 **Preference level:** 2
 
@@ -18,7 +20,7 @@ Before the full scores, the attempt was classified conditional because the paper
 
 ## Scope and measured results
 
-The assignment selects the two **Siformer (Ours)** rows in Table 6, page 8. Comparison rows are outside the execution scope and are used only as paper-reported evidence for the comparative conclusion; they were not rerun or independently verified against their original sources. The tracker export nests the final paper in `expand.paper`, has no `confirmation` property, and distinguishes database `id` from `paper_id`. The direct user assignment, actual redacted record and original export hash are preserved without inventing queue-review fields.
+The assignment selects the two **Siformer (Ours)** rows in Table 6, page 8. Comparison rows are outside the execution scope and are used only as paper-reported evidence for the comparative conclusion; they were not rerun or independently verified against their original sources. The assignment is the Reproduction Tracker export, preserved as a queue record with addresses redacted and its original hash.
 
 | Dataset | Published top-1 | Reproduced top-1 | Raw difference | Selected epoch |
 | --- | ---: | ---: | ---: | ---: |
@@ -74,7 +76,9 @@ The user authorized documented protocol judgments. We retained the published imp
 
 ## Noncompliance
 
-None.
+| ID | Description | Requirement | Run IDs | Effect | Resolution |
+| --- | --- | --- | --- | --- | --- |
+| `hf-cache-setup-not-recorded` | The run entry does not record whether huggingface-cache was mounted or the HF variables set, and it names no source hash that matches a retained version of its Modal app, so the setup cannot be checked. Every committed version of scripts/modal_app.py that defines these functions (fingerprint, full_fingerprint, rectification_check, prepare) mounts the cache and sets both variables for them, but none is known to be the code that ran. | AGENTS.md, Shared Hugging Face cache: every Modal reproduction run mounts huggingface-cache at /cache/huggingface with HF_HOME and HF_HUB_CACHE set. | `spoter-fingerprint-001`, `spoter-fingerprint-002`, `spoter-fingerprint-003`, `spoter-whole-corpus-001`, `rectification-check-001`, `prepare-lsa64-tiny-001`, `prepare-wlasl100-tiny-001`, `prepare-lsa64-tiny-002`, `prepare-wlasl100-tiny-002` | Cache reuse only; the run's outputs do not depend on it. |  |
 
 ## Sources and data provenance
 
@@ -134,22 +138,22 @@ The tiny preparation ID is the directory expected by the adapter; repeat prepara
 
 Wait for preparation to complete before launching training. Repeat with `wlasl100` and corresponding fresh IDs. Preparation is idempotent against source and derived-file hashes. Training invokes the pinned `train.py`; evaluation occurs inside its epoch loop. Completed output is recognized by its metrics artifact. Epoch resume was verified in preflight; any retry must first preserve its prior invocation metadata and follow the recorded attempt ceiling.
 
-The `datasets` and `huggingface-cache` handles explicitly select VolumeFS v2. Training/evaluation mounts datasets read-only; only controlled acquisition/preparation writes them. Shared cache mounts read-write at `/cache/huggingface`, with `HF_HOME` and `HF_HUB_CACHE` set. No Hub model is downloaded. Outputs use the existing paper-specific Volume; datasets never use that Volume except temporary tiny preflight slices.
+The `datasets` and `huggingface-cache` handles explicitly select VolumeFS v2. Training/evaluation mounts datasets read-only; only controlled acquisition/preparation writes them. Shared cache mounts read-write at `/cache/huggingface`, with `HF_HOME` and `HF_HUB_CACHE` set. This is verified from the executed source for the six full-data preparation, preflight and full runs; the nine earlier diagnostic and tiny-preparation runs did not record which source ran (see Noncompliance). No Hub model is downloaded. Outputs use the existing paper-specific Volume; datasets never use that Volume except temporary tiny preflight slices.
 
 ## Runs, failures and resources
 
-The initial `preflight-001` failed on the loader namespace; `preflight-002` resolved that but found missing OpenCV; `preflight-003` completed three training steps and model/optimizer/scheduler checkpoint reload. Its 0/8 diagnostic evaluation used an unrectified tiny subset and is not a target result. Those calls totaled about 38.46 function seconds (0.0107 GPU-hours), excluding builds/startup.
+The initial `preflight-001` failed on the loader namespace; `preflight-002` resolved that but found missing OpenCV; `preflight-003` completed three training steps and model/optimizer/scheduler checkpoint reload. Its 0/8 diagnostic evaluation used an unrectified tiny subset and is not a target result. Those calls totaled about 38.46 function seconds; Modal billing for their apps, including builds and startup, is 0.0293 GPU-hours and USD 0.04.
 
 Both `prepare-*-tiny-001` builds failed on CRLF patch matching before any remote function or GPU ran. Their scoped second attempts completed. Sanitized failed-build logs are immutable by hash. The new `preflight-resolved-*-001` runs trained two epochs, resumed to three, verified optimizer step advancement and evaluated real rectified data with unchanged author augmentation. LSA64 used 64/16 records and 27.19 script seconds; WLASL used 80/80 and 56.45 seconds. Both peaked near 1.093 GB allocated GPU memory. WLASL's zero tiny-subset validation score produced no best-validation checkpoint because upstream initializes the best score to zero; its independent resume state was valid. Full runs explicitly require a selected checkpoint.
 
 The predeclared full plan conservatively estimated 3 and 5.5 A10G-hours. Actual full scripts completed as follows:
 
-| Full run | Script wall time | GPU-hours | Planning-rate estimate | Modal app |
+| Full run | Script wall time | Billed GPU-hours | Billed cost | Modal app |
 | --- | ---: | ---: | ---: | --- |
-| `full-resolved-lsa64-001` | 2685.46 s | 0.7460 | CHF 1.86 | [ap-aYZf4WIHaS1xO1S7yaOUQZ](https://modal.com/apps/repro-sign/main/ap-aYZf4WIHaS1xO1S7yaOUQZ) |
-| `full-resolved-wlasl100-001` | 3146.27 s | 0.8740 | CHF 2.18 | [ap-0WW5WdqVe0j5qpaxatH808](https://modal.com/apps/repro-sign/main/ap-0WW5WdqVe0j5qpaxatH808) |
+| `full-resolved-lsa64-001` | 2685.46 s | 0.7818 | USD 1.26 | [ap-aYZf4WIHaS1xO1S7yaOUQZ](https://modal.com/apps/repro-sign/main/ap-aYZf4WIHaS1xO1S7yaOUQZ) |
+| `full-resolved-wlasl100-001` | 3146.27 s | 0.8772 | USD 1.42 | [ap-0WW5WdqVe0j5qpaxatH808](https://modal.com/apps/repro-sign/main/ap-0WW5WdqVe0j5qpaxatH808) |
 
-These are script-duration GPU-hour estimates, excluding some cold-start/container overhead, CPU preparation, earlier diagnostics and storage. CHF uses a prospective conservative rate of CHF 2.50/GPU-hour, not an invoice. Actual billed CHF is unavailable. LSA64's enforced ceiling was 6 hours/CHF 15 and WLASL's 8 hours/CHF 20, each at most two attempts; both completed their first full attempt. No score-based restart or tuning occurred. All run commands, UTC timestamps, exit codes, function-call IDs, source hashes and controlled terminal records are in `reproduction.json`.
+Billed figures come from Modal billing for each run's app and include container startup; they exclude CPU preparation, earlier diagnostics and storage. All retained GPU runs together billed 1.73 GPU-hours and USD 2.78. LSA64's enforced ceiling was 6 hours/CHF 15 and WLASL's 8 hours/CHF 20, each at most two attempts; both completed their first full attempt. No score-based restart or tuning occurred. All run commands, UTC timestamps, exit codes, function-call IDs, source hashes and controlled terminal records are in `reproduction.json`.
 
 Acquisition also retained its dead ends: a redundant slow local WLASL download was canceled, and a CPU function acquired the checked author files; an initial local invocation unnecessarily required the newly created output Volume to be v2, then removed that requirement without changing the canonical v2 Volumes. No data access restriction was bypassed.
 
@@ -162,3 +166,16 @@ Syntax, shell parsing, patch application and repository metadata checks passed. 
 ```bash
 python3 .agents/skills/reproduce-paper/scripts/validate_reproduction.py papers/pu-2024-siformer
 ```
+
+## Author and team contact
+
+**Decision:** `pending_human`. The released code answers most protocol questions, but it conflicts with the paper on the decoder heads, and the WLASL100 partition history and checkpoint rule are unknown. Only the authors can settle these. The questions have not been sent.
+
+Draft questions, awaiting a human to send them:
+
+1. Table 6 used how many decoder attention heads: the 6 stated in Section 4.5, or the 9 in the released code? (`decoder-configuration`, `table6-protocol`)
+2. How were the released WLASL100 3,200/800 partitions produced: which videos are held out, and was oversampling applied before or after the split? (`wlasl100-partitions`, `wlasl-provenance`)
+3. Which seed and LSA64 split produced Table 6, and was the README's additional 0.8 training reduction applied? (`lsa64-split`, `continuation-seed-and-workers`)
+4. Which checkpoint does Table 6 report, and was it selected on the held-out data? (`checkpoint-selection`)
+
+No contacts were made.

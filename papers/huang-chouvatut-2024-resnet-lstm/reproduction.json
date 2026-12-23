@@ -346,7 +346,7 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-JrUpXgewdIOzCRYscgQhQQ",
+        "modal_app_ids": ["ap-JrUpXgewdIOzCRYscgQhQQ"],
         "modal_function_id": "fu-TdNHy61gQRvyOcwmnOAA1s",
         "modal_function_call_id": "fc-01M0SQ06EG6Q7XKQWTZYBC8NR0",
         "container_id": "ta-01M0SQ076YFW7VXP9X20ZFQD7R",
@@ -362,6 +362,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 3.211111,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 5.260415,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-JrUpXgewdIOzCRYscgQhQQ; GPU-hours = GPU cost / A10G 1.10 USD/h (billing rates, read 2026-11-16)"
         }
       }
     }
@@ -526,5 +533,54 @@
       "effect": "It is not reproduction evidence, and the public model card contradicts this report",
       "resolution": "Repository made private on 2026-11-12 (anonymous access returns 401). It stays private, or is removed, until permission to publish learned weights is established at gate `lsa64-license-and-publication`"
     }
-  ]
+  ],
+  "author_contact_decision": {
+    "reason_code": "pending_human",
+    "detail": "The two held-out signers are unpublished and only the authors know them. The questions have not been sent.",
+    "questions": [
+      {
+        "text": "Which two LSA64 signers form the test set?",
+        "related_ids": [
+          "paper-signer-split",
+          "signer-split"
+        ]
+      },
+      {
+        "text": "Was Table 3's 30-epoch row a separate run, or epoch 30 of a 50-epoch run?",
+        "related_ids": [
+          "epoch-count"
+        ]
+      },
+      {
+        "text": "How were the 16 frames chosen, and which resizing and normalization were applied?",
+        "related_ids": [
+          "frame-selection",
+          "resize-policy",
+          "normalization"
+        ]
+      },
+      {
+        "text": "What are the widths of the modified fully-connected layer and the LSTM, and how many LSTM layers are there?",
+        "related_ids": [
+          "projection-and-lstm"
+        ]
+      },
+      {
+        "text": "Which optimizer, label-smoothing factor, scheduler quantity and seed were used?",
+        "related_ids": [
+          "optimizer",
+          "label-smoothing",
+          "scheduler-monitor",
+          "seed"
+        ]
+      },
+      {
+        "text": "Which ImageNet-pretrained ResNet-18 weights were used?",
+        "related_ids": [
+          "pretrained-encoder"
+        ]
+      }
+    ]
+  },
+  "contacts": []
 }

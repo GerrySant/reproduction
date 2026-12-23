@@ -1,5 +1,7 @@
 # Xie et al. (2021): mLTSF-Net, Table 3 — conditional reproduction
 
+**Paper ID:** `a514cc9796034bcc01450ac968b2f576fa35c70f`
+
 **Pipeline status:** `insufficient_information`
 **Numerical agreement:** `not_assessed`
 **Preference level:** 3
@@ -126,7 +128,10 @@ The paper specifies the architecture (Tables 1–2), input size, augmentation, o
 
 ## Noncompliance
 
-None.
+| ID | Description | Requirement | Run IDs | Effect | Resolution |
+| --- | --- | --- | --- | --- | --- |
+| `modal-app-id-not-recorded` | The five runs launched between data-audit-1 and cost-benchmark-1 on 2026-11-02 (14:26 to 14:50 UTC) record no Modal app ID; the runs before and after them do. | AGENTS.md, Modal workspace invariant: record the Modal app ID of every run (now compute.modal_app_ids). | `data-audit-2`, `preflight-1`, `data-audit-3`, `preflight-2`, `preflight-3` | Modal billing cannot be matched to the run, so its GPU-hours and cost cannot be read from billing. |  |
+| `hf-cache-setup-not-recorded` | The run entry does not record whether huggingface-cache was mounted or the HF variables set, and it names no source hash that matches a retained version of its Modal app, so the setup cannot be checked. The committed scripts/modal_app.py mounts the cache and the paper Dockerfile sets both variables, but neither is known to be the code that ran. | AGENTS.md, Shared Hugging Face cache: every Modal reproduction run mounts huggingface-cache at /cache/huggingface with HF_HOME and HF_HUB_CACHE set. | `data-audit-1` | Cache reuse only; the run's outputs do not depend on it. |  |
 
 ## Data
 
@@ -153,7 +158,7 @@ python3 papers/xie-2021-mltsf/scripts/test_pipeline.py
 - `model.py` implements the network, CTC decoding, forced alignment and GFE; `experiment.py` loads frames, trains with resumable checkpoints, selects on dev, evaluates test and runs the scorer; `modal_app.py` runs everything in the container; `evaluate_adapted.py` and `diagnose_bn.py` implement the per-video normalization evaluation and diagnostic. The tests cover CTC path optimality, neighbor selection and alignment mapping, checkpoint/BatchNorm equivalence, loader pixels and RNG, and interrupted-training resume.
 - Training resumes from the run directory's latest checkpoint, including mid-epoch position, optimizer and RNG state. It checkpoints every 100 videos or five minutes.
 - The Dockerfile pins the shared base image by digest. Runs used an NVIDIA A100-SXM4-40GB (driver 610.57.04) with PyTorch 2.11.0a0+eb65b36914.nv26.02 and CUDA 13.1, eight CPU cores and 16 GiB RAM. Datasets are mounted read-only and the shared Hugging Face cache at `/cache/huggingface`.
-- mLTSF-Net training took about 31 A100 GPU-hours across four segments. The whole attempt was conservatively accounted at USD 114 of a USD 160 user-authorized ceiling.
+- mLTSF-Net training took about 31 A100 GPU-hours across four segments (billed 31.19 GPU-hours, USD 81.29). The whole attempt was conservatively accounted at USD 114 of a USD 160 user-authorized ceiling; its retained GPU runs billed 32.22 GPU-hours and USD 83.96, three of them estimated because they have no app ID.
 - CUDA CTC gradients are nondeterministic, so repeated GPU runs do not reproduce bitwise-identical trajectories.
 
 ## Limitations
@@ -165,3 +170,11 @@ python3 papers/xie-2021-mltsf/scripts/test_pipeline.py
 ## Attribution
 
 Codex (GPT-6 Astra) implemented and ran the reproduction; session metadata identified GPT-6.1 Sol for part of the early execution and monitoring. Claude Code (Opus 5.5) then reviewed it and wrote up this report. Per-agent details are in `reproduction.json.agents`.
+
+## Author and team contact
+
+Decision: `contacted`. The authors were asked for the code or trained models and the three details judged most important.
+
+Contacts:
+
+- `author-questions-1` (post-attempt clarification, sent 2026-12-17 by a study team member to the paper's authors): a request for the original code or trained models, plus three questions: the batch size and padding of videos within a batch; the CTC decoding and how the Table 3 checkpoint was chosen; and the GFE loss weight, start epoch and alignment refresh schedule.

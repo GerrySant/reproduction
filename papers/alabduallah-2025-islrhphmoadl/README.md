@@ -1,5 +1,7 @@
 # ISLRHP-HMOADL reproduction
 
+**Paper ID:** `734bfc1cd8ac1bd7dc5a2c8b04e513d6b4c81901`
+
 Alabduallah et al., *Innovative hand pose based sign language recognition using hybrid metaheuristic optimization algorithms with deep learning model for hearing impaired persons*. Scientific Reports, 2025. [Paper](https://doi.org/10.1038/s41598-025-93559-4).
 
 **Preference level:** 3
@@ -128,3 +130,11 @@ To check the report locally:
 ```bash
 python3 .agents/skills/reproduce-paper/scripts/validate_reproduction.py papers/alabduallah-2025-islrhphmoadl
 ```
+
+## Author and team contact
+
+Decision: `contacted`. The corresponding author was asked for the code and the three details judged most important.
+
+Contacts:
+
+- `author-questions-1` (post-attempt clarification, sent 2026-12-17 by a study team member to the paper's corresponding author): a request for the original code, plus three questions: which images form the subset (30,000 in Table 1 versus 58,000 implied by the text); how the ResNeXt101, VGG19 and ViT features were combined into the BiGRU input; and which hyperparameters the hybrid optimization tuned, within which ranges.

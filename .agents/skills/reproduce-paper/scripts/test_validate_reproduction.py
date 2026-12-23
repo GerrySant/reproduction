@@ -18,6 +18,10 @@ HISTORICAL_PAPER_ID = "camgoz-2020-slt"
 HISTORICAL_SHA = "9fe456f04eae036309ce538cd0e650299002390772d2d4daddcc815bb29bc15f"
 
 
+APP_ID = "ap-" + "A" * 22
+OTHER_APP_ID = "ap-" + "b1" * 11
+
+
 def valid_document() -> dict:
     return {
         "paper_id": "test-paper",
@@ -145,11 +149,72 @@ def valid_document() -> dict:
         "gates": [],
         "guesses_and_deviations": [],
         "noncompliance": [],
+        "author_contact_decision": {
+            "reason_code": "not_needed_artifacts_sufficient",
+            "detail": "The released code specifies the protocol.",
+        },
+        "contacts": [],
+    }
+
+
+def readme_section(heading: str, entries: list) -> str:
+    rows = "".join(
+        f"| `{entry.get('id')}` |\n" for entry in entries if isinstance(entry, dict)
+    )
+    return f"## {heading}\n\n" + (rows or "None.\n") + "\n"
+
+
+def readme_text(document: dict) -> str:
+    return (
+        "**Paper ID:** `"
+        + str(document["paper_id"])
+        + "`\n\n**Preference level:** 1\n\n**Pipeline status:** `"
+        + str(document["status"]["pipeline"])
+        + "`\n\n**Numerical agreement:** `"
+        + str(document["status"]["numerical_agreement"])
+        + "`\n\n"
+        + readme_section(
+            "Guesses and deviations", document.get("guesses_and_deviations") or []
+        )
+        + readme_section("Noncompliance", document.get("noncompliance") or [])
+        + readme_section(
+            "Author and team contact",
+            [
+                {"id": document["author_contact_decision"].get("reason_code")},
+                *document.get("contacts", []),
+            ],
+        )
+    )
+
+
+def tracker_export(**paper: object) -> dict:
+    """A Reproduction Tracker export: one reproductions record, paper expanded."""
+    fields = {
+        "id": "paper-record",
+        "paper_id": "paper-1",
+        "status": "final",
+        "title": "A paper",
+        **paper,
+    }
+    return {
+        "collectionName": "reproductions",
+        "id": "reproduction-record",
+        "paper": "paper-record",
+        "status": "in_progress",
+        "assignees": [],
+        "url": [],
+        "comments": "",
+        "expand": {"paper": fields},
     }
 
 
 class ValidatorTest(unittest.TestCase):
-    def validate(self, document: dict) -> subprocess.CompletedProcess[str]:
+    def validate(
+        self,
+        document: dict,
+        readme: str | None = None,
+        files: dict[str, str] | None = None,
+    ) -> subprocess.CompletedProcess[str]:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             metric_bytes = b"{}\n"
@@ -161,14 +226,11 @@ class ValidatorTest(unittest.TestCase):
             (root / "reproduction.json").write_text(
                 json.dumps(document), encoding="utf-8"
             )
-            (root / "README.md").write_text(
-                "**Preference level:** 1\n\n**Pipeline status:** `"
-                + document["status"]["pipeline"]
-                + "`\n\n**Numerical agreement:** `"
-                + document["status"]["numerical_agreement"]
-                + "`\n",
-                encoding="utf-8",
-            )
+            if readme is None:
+                readme = readme_text(document)
+            (root / "README.md").write_text(readme, encoding="utf-8")
+            for name, text in (files or {}).items():
+                (root / name).write_text(text, encoding="utf-8")
             return subprocess.run(
                 ["python3", str(VALIDATOR), str(root)],
                 check=False,
@@ -179,6 +241,129 @@ class ValidatorTest(unittest.TestCase):
     def test_valid_record(self) -> None:
         result = self.validate(valid_document())
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_local_artifact_hash_and_size_are_verified(self) -> None:
+        document = valid_document()
+        document["artifacts"][0]["size_bytes"] = 3  # metrics.json is "{}\n"
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        document["artifacts"][0]["size_bytes"] = 4
+        self.assert_invalid(document, "size_bytes is 4, but metrics.json has 3")
+        document = valid_document()
+        document["artifacts"].append(
+            {
+                "artifact_id": "copy",
+                "kind": "metrics",
+                "uri": "metrics.json",
+                "sha256": "a" * 64,
+            }
+        )
+        self.assert_invalid(
+            document, "artifact 'copy'.sha256 does not match metrics.json"
+        )
+
+    def test_unstored_artifact_needs_noncompliance(self) -> None:
+        document = valid_document()
+        document["artifacts"].append(
+            {
+                "artifact_id": "lost-code",
+                "kind": "entrypoint",
+                "uri": None,
+                "sha256": "a" * 64,
+            }
+        )
+        document["runs"][0]["artifact_ids"] = ["metrics", "lost-code"]
+        self.assert_invalid(document, "artifact 'lost-code'.uri is null")
+        document["noncompliance"] = [
+            {
+                "id": "code-not-committed",
+                "description": "The code that ran was never committed.",
+                "requirement": "AGENTS.md: repeatable from committed files.",
+                "run_ids": [document["runs"][0]["run_id"]],
+            }
+        ]
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        del document["artifacts"][1]["uri"]
+        self.assert_invalid(document, "needs uri; use null")
+
+    def test_base_images_are_pinned(self) -> None:
+        image = "ghcr.io/sign-language-processing/reproduction"
+        pinned = f"FROM {image}@sha256:{'a' * 64}\nRUN echo ok:latest\n"
+        result = self.validate(valid_document(), files={"Dockerfile": pinned})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        cases = {
+            "Dockerfile": (
+                f"FROM {image}:latest\n",
+                "references the study base image by tag",
+            ),
+            "Dockerfile.gpu": (
+                f"FROM {image}:v26.02.02\n",
+                "references the study base image by tag",
+            ),
+            "modal_app.py": (
+                "image = modal.Image.from_registry('python:latest')\n",
+                "uses a :latest base image",
+            ),
+            "Dockerfile.cpu": ("FROM python:latest\n", "uses a :latest base image"),
+        }
+        for name, (text, message) in cases.items():
+            with self.subTest(name):
+                result = self.validate(valid_document(), files={name: text})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"{name} {message}", result.stderr)
+
+    def test_readme_paper_id_matches_record(self) -> None:
+        document = valid_document()
+        for name, readme in {
+            "missing": readme_text(document).replace("**Paper ID:**", "Paper ID:"),
+            "other id": readme_text(document).replace(
+                f"`{document['paper_id']}`", "`other-paper`"
+            ),
+        }.items():
+            with self.subTest(name):
+                result = self.validate(document, readme)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Paper ID line", result.stderr)
+
+    def test_readme_sections_mirror_entry_ids(self) -> None:
+        document = valid_document()
+        document["noncompliance"] = [
+            {
+                "id": "ceiling-late",
+                "description": "Ceiling declared after launch.",
+                "requirement": "Declare ceilings before launch.",
+                "run_ids": [document["runs"][0]["run_id"]],
+                "effect": "None on results.",
+            }
+        ]
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        empty = valid_document()
+        cases = {
+            "id not listed": (
+                document,
+                readme_text(document).replace("| `ceiling-late` |", "None."),
+                "## Noncompliance",
+            ),
+            "empty list, not None.": (
+                empty,
+                readme_text(empty).replace(
+                    "## Noncompliance\n\nNone.", "## Noncompliance\n\nSee below."
+                ),
+                "## Noncompliance",
+            ),
+            "section missing": (
+                empty,
+                readme_text(empty).replace("## Guesses and deviations", "## Guesses"),
+                "## Guesses and deviations",
+            ),
+        }
+        for name, (doc, readme, heading) in cases.items():
+            with self.subTest(name):
+                result = self.validate(doc, readme)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(heading, result.stderr)
 
     def test_agent_attribution_is_required(self) -> None:
         for value in (None, [], [{"agent_id": "executor"}]):
@@ -309,6 +494,11 @@ class ValidatorTest(unittest.TestCase):
             "gate_ids": ["evaluation-split"],
             "evidence": ["Table 1 gives counts but no split identifiers."],
         }
+        document["author_contact_decision"] = {
+            "reason_code": "human_declined",
+            "detail": "A reply is unlikely.",
+            "evidence": ["2026-12-01: the operator decided."],
+        }
         result = self.validate(document)
         self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -438,6 +628,312 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("needs a non-empty requirement", result.stderr)
         self.assertIn("references unknown run 'missing-run'", result.stderr)
 
+    def contact_document(self, **changes: object) -> dict:
+        document = valid_document()
+        document["guesses_and_deviations"] = [
+            {"id": "split", "kind": "guess", "description": "Split unpublished."}
+        ]
+        document["author_contact_decision"] = {
+            "reason_code": "contacted",
+            "detail": "The authors were asked for the split.",
+        }
+        document["contacts"] = [
+            {
+                "id": "author-questions-1",
+                "kind": "post_attempt_author_clarification",
+                "party": "Paper authors",
+                "sent_at": "2026-12-02",
+                "sent_by_role": "study team member",
+                "purpose": "Ask for the split.",
+                "related_ids": ["split"],
+                "results_disclosed": False,
+                "response": None,
+                "response_at": None,
+                "no_reply_as_of": "2026-12-20",
+                "changed": None,
+                **changes,
+            }
+        ]
+        return document
+
+    def decision_document(self, reason_code: str, **fields: object) -> dict:
+        document = self.contact_document()
+        document["contacts"] = []
+        document["author_contact_decision"] = {
+            "reason_code": reason_code,
+            "detail": "Fixture.",
+            **fields,
+        }
+        return document
+
+    def assert_valid(self, document: dict) -> None:
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_contact_decision_and_contacts_are_required(self) -> None:
+        readme = readme_text(valid_document())
+        for key, message in (
+            ("author_contact_decision", "author_contact_decision must be an object"),
+            ("contacts", "contacts must be an array"),
+        ):
+            document = valid_document()
+            del document[key]
+            result = self.validate(document, readme)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
+
+    def test_legacy_author_contact_is_rejected(self) -> None:
+        document = valid_document()
+        document["author_contact"] = "None."
+        self.assert_invalid(document, "author_contact is no longer supported")
+
+    def test_contact_entries_are_controlled(self) -> None:
+        self.assert_valid(self.contact_document())
+        answered = {
+            "response": "Split supplied.",
+            "response_at": "2026-12-10",
+            "no_reply_as_of": None,
+            "changed": "The guess was replaced.",
+        }
+        self.assert_valid(self.contact_document(**answered))
+        for changes, message in (
+            ({"kind": "email"}, "has invalid kind"),
+            ({"note": "x"}, "unknown field 'note'"),
+            ({"related_ids": ["missing"]}, "unknown gate or guess 'missing'"),
+            ({"sent_at": "2026-02-30"}, "sent_at must be null or a YYYY-MM-DD"),
+            ({"no_reply_as_of": None}, "needs a response or no_reply_as_of"),
+            ({"response_at": "2026-12-10"}, "has response_at but no response"),
+            (answered | {"changed": None}, "so it needs changed"),
+            (answered | {"no_reply_as_of": "2026-12-20"}, "both a response and"),
+            ({"results_disclosed": None}, "must be true or false"),
+            ({"purpose": " "}, "needs a non-empty purpose"),
+            ({"changed": " "}, "changed must be null or non-empty"),
+        ):
+            with self.subTest(changes=changes):
+                self.assert_invalid(self.contact_document(**changes), message)
+        document = self.contact_document()
+        del document["contacts"][0]["response_at"]
+        self.assert_invalid(document, "needs response_at")
+
+    def test_disclosed_results_need_noncompliance(self) -> None:
+        self.assert_valid(
+            self.contact_document(results_disclosed=True, sent_at="2026-11-30")
+        )
+        for sent_at in ("2026-12-01", None):
+            document = self.contact_document(results_disclosed=True, sent_at=sent_at)
+            self.assert_invalid(document, "disclosed results; record the lapse")
+            document["noncompliance"] = [
+                {
+                    "id": "results-disclosed",
+                    "description": "The message contained reproduced values.",
+                    "requirement": "AGENTS.md, Reporting integrity.",
+                    "contact_ids": ["author-questions-1"],
+                }
+            ]
+            self.assert_valid(document)
+            document["noncompliance"][0]["contact_ids"] = ["missing"]
+            self.assert_invalid(document, "unknown contact 'missing'")
+
+    def test_contact_decision_must_fit_the_record(self) -> None:
+        question = {"text": "Which split?", "related_ids": ["split"]}
+        self.assert_valid(self.decision_document("pending_human", questions=[question]))
+        self.assert_valid(
+            self.decision_document("human_declined", evidence=["2026-12-01: operator."])
+        )
+        agrees = self.decision_document("not_needed_agrees")
+        self.assert_invalid(agrees, "needs numerical_agreement agrees")
+        agrees["status"]["numerical_agreement"] = "agrees"
+        self.assert_valid(agrees)
+        for document, message in (
+            (self.decision_document("not_authorized"), "invalid reason_code"),
+            (self.decision_document("contacted"), "needs an author contact"),
+            (self.decision_document("third_party_blocker"), "needs pipeline blocked"),
+            (self.decision_document("human_declined"), "evidence must be an array"),
+            (
+                self.decision_document("human_declined", evidence=[]),
+                "evidence must be an array",
+            ),
+            (
+                self.decision_document("contacted", evidence=["x"]),
+                "unknown field 'evidence'",
+            ),
+            (self.decision_document("pending_human"), "must be a non-empty array"),
+            (
+                self.decision_document(
+                    "pending_human", questions=[question | {"related_ids": []}]
+                ),
+                "related_ids must not be empty",
+            ),
+            (
+                self.decision_document("pending_human", questions=["Which split?"]),
+                "questions[0] must be an object",
+            ),
+            (
+                self.decision_document(
+                    "pending_human", questions=[question | {"text": ""}]
+                ),
+                "questions[0] needs text",
+            ),
+            (self.decision_document("human_declined", detail=""), "needs detail"),
+        ):
+            with self.subTest(message=message):
+                self.assert_invalid(document, message)
+
+    def test_artifacts_cannot_suffice_when_information_is_missing(self) -> None:
+        for pipeline in ("insufficient_information", "blocked_on_data"):
+            document = self.decision_document("not_needed_artifacts_sufficient")
+            document["status"]["pipeline"] = pipeline
+            self.assert_invalid(document, "contradicts pipeline")
+
+    def test_data_contacts_are_not_author_contact(self) -> None:
+        document = self.contact_document(kind="data_access")
+        self.assert_invalid(document, "contacted needs an author contact")
+        self.assert_valid(self.contact_document(kind="author_artifact_request"))
+
+    def test_readme_lists_decision_and_contacts(self) -> None:
+        document = self.contact_document()
+        readme = readme_text(document)
+        for old, new in (
+            ("`contacted`", "x"),
+            ("`author-questions-1`", "x"),
+            ("## Author and team contact", "## Contact"),
+        ):
+            result = self.validate(document, readme.replace(old, new))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Author and team contact", result.stderr)
+
+    def assisted_document(self) -> tuple[dict, str]:
+        """An answered contact, a run that uses it, and its assisted result."""
+        document = self.contact_document(
+            response="Split supplied.",
+            response_at="2026-12-10",
+            no_reply_as_of=None,
+            changed="Run run-2 used the authors' split.",
+        )
+        run = copy.deepcopy(document["runs"][0])
+        run.update(
+            run_id="run-2",
+            contact_ids=["author-questions-1"],
+            started_at_utc="2026-12-11T10:00:00Z",
+            finished_at_utc="2026-12-11T10:01:00Z",
+            attempt={"group_id": "assisted", "number": 1, "max_attempts": 1},
+        )
+        run["stop_policy"] = {
+            "declared_at_utc": "2026-12-11T09:55:00Z",
+            "max_wall_time_seconds": 60,
+            "max_gpu_hours": None,
+            "max_cost_usd": None,
+        }
+        document["runs"].append(run)
+        target = document["targets"][0]
+        target["assisted_result"] = target["result"] | {
+            "reproduced_value": 0.5,
+            "difference": 0.0,
+            "run_ids": ["run-2"],
+        }
+        document["status"]["assisted"] = document["status"] | {
+            "numerical_agreement": "agrees",
+            "numerical_agreement_basis": "Equal to the paper.",
+        }
+        document["guesses_and_deviations"][0] |= {
+            "contact_ids": ["author-questions-1"],
+            "author_answer": "The authors sent their split.",
+        }
+        readme = (
+            "**Assisted pipeline status:** `complete`\n\n"
+            "**Assisted numerical agreement:** `agrees`\n\n"
+            "**Assisted preference level:** 1\n\n"
+            + readme_text(document).replace(
+                "## Author and team contact\n\n",
+                "## Author and team contact\n\n| `run-2` |\n",
+            )
+        )
+        return document, readme
+
+    def test_assisted_runs_results_and_status(self) -> None:
+        document, readme = self.assisted_document()
+        result = self.validate(document, readme)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        def broken(change) -> tuple[dict, str]:
+            document, readme = self.assisted_document()
+            change(document)
+            return document, readme
+
+        def cite_assisted_run(d: dict) -> None:
+            d["targets"][0]["result"]["run_ids"] = ["run-2"]
+
+        def early_run(d: dict) -> None:
+            d["runs"][1]["started_at_utc"] = "2026-12-09T10:00:00Z"
+            d["runs"][1]["stop_policy"]["declared_at_utc"] = "2026-12-09T09:00:00Z"
+
+        def unanswered(d: dict) -> None:
+            d["contacts"][0] |= {
+                "response": None,
+                "response_at": None,
+                "changed": None,
+                "no_reply_as_of": "2026-12-20",
+            }
+
+        def data_contact(d: dict) -> None:
+            d["contacts"][0]["kind"] = "data_access"
+
+        def independent_run(d: dict) -> None:
+            d["targets"][0]["assisted_result"]["run_ids"] = ["run-1"]
+
+        def no_assisted_status(d: dict) -> None:
+            del d["status"]["assisted"]
+
+        def no_assisted_result(d: dict) -> None:
+            del d["targets"][0]["assisted_result"]
+
+        def wrong_assisted_pipeline(d: dict) -> None:
+            d["status"]["assisted"]["pipeline"] = "partial"
+
+        def disclosed(d: dict) -> None:
+            d["contacts"][0]["results_disclosed"] = True
+            d["noncompliance"] = [
+                {
+                    "id": "disclosed",
+                    "description": "Values were disclosed.",
+                    "requirement": "AGENTS.md, Reporting integrity.",
+                    "contact_ids": ["author-questions-1"],
+                }
+            ]
+
+        def answer_without_contact(d: dict) -> None:
+            del d["guesses_and_deviations"][0]["contact_ids"]
+
+        for change, message in (
+            (cite_assisted_run, "result cites assisted run 'run-2'"),
+            (early_run, "must start on or after response_at"),
+            (unanswered, "has no response to use"),
+            (data_contact, "is not an author contact"),
+            (independent_run, "which lists no contact_ids"),
+            (no_assisted_status, "need a status.assisted object"),
+            (no_assisted_result, "needs an assisted_result"),
+            (wrong_assisted_pipeline, "status.assisted: all in-scope targets"),
+            (disclosed, "noncompliance entry whose run_ids include this run"),
+            (answer_without_contact, "author_answer and contact_ids together"),
+        ):
+            with self.subTest(change=change.__name__):
+                document, readme = broken(change)
+                result = self.validate(document, readme)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+        document, readme = self.assisted_document()
+        for old, message in (
+            ("**Assisted numerical agreement:** `agrees`", "assisted numerical"),
+            ("| `run-2` |", "runs that used an answer: run-2"),
+        ):
+            with self.subTest(readme=old):
+                result = self.validate(document, readme.replace(old, "x"))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+        document = valid_document()
+        document["status"]["assisted"] = dict(document["status"])
+        self.assert_invalid(document, "status.assisted needs a run with contact_ids")
+
     def test_legacy_deviation_and_guess_keys_are_rejected(self) -> None:
         document = valid_document()
         document["deviations"] = ["prose"]
@@ -448,6 +944,172 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("top-level deviations is no longer supported", result.stderr)
         self.assertIn("top-level guesses is no longer supported", result.stderr)
         self.assertIn("datasets[0].deviations is no longer supported", result.stderr)
+
+    def unset_cache_environment_document(self) -> dict:
+        document = valid_document()
+        document["runs"][0]["compute"] = {
+            "platform": "modal",
+            "modal_profile": "repro-sign",
+            "modal_app_ids": [APP_ID],
+            "gpu_count": 0,
+            "shared_cache": {
+                "modal_volume": "huggingface-cache",
+                "mount_path": "/cache/huggingface",
+                "environment": {"HF_HOME": None, "HF_HUB_CACHE": None},
+            },
+        }
+        document["noncompliance"] = [
+            {
+                "id": "hf-cache-environment-unset",
+                "description": "The image did not set the cache variables.",
+                "requirement": "AGENTS.md: set HF_HOME and HF_HUB_CACHE on the cache.",
+                "run_ids": ["run-1"],
+            }
+        ]
+        return document
+
+    def test_unset_cache_environment_with_noncompliance_validates(self) -> None:
+        result = self.validate(self.unset_cache_environment_document())
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+
+    def test_unset_cache_environment_needs_noncompliance(self) -> None:
+        document = self.unset_cache_environment_document()
+        document["noncompliance"] = []
+        result = self.validate(document)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ran without the cache environment", result.stderr)
+
+    def test_unset_cache_noncompliance_must_name_the_run(self) -> None:
+        document = self.unset_cache_environment_document()
+        document["noncompliance"][0]["run_ids"] = []
+        result = self.validate(document)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ran without the cache environment", result.stderr)
+
+    def test_wrong_cache_environment_value_stays_an_error(self) -> None:
+        document = self.unset_cache_environment_document()
+        environment = document["runs"][0]["compute"]["shared_cache"]["environment"]
+        environment["HF_HOME"] = "/root/.cache/huggingface"
+        result = self.validate(document)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("has invalid cache environment", result.stderr)
+
+    def modal_run_document(self) -> dict:
+        document = valid_document()
+        document["runs"][0]["compute"] = {
+            "platform": "modal",
+            "modal_profile": "repro-sign",
+            "modal_app_ids": [APP_ID],
+            "gpu_count": 0,
+            "shared_cache": {
+                "modal_volume": "huggingface-cache",
+                "mount_path": "/cache/huggingface",
+                "environment": {
+                    "HF_HOME": "/cache/huggingface",
+                    "HF_HUB_CACHE": "/cache/huggingface/hub",
+                },
+            },
+        }
+        return document
+
+    def assert_invalid(self, document: dict, message: str) -> None:
+        result = self.validate(document)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(message, result.stderr)
+
+    def test_modal_run_with_app_ids_validates(self) -> None:
+        document = self.modal_run_document()
+        document["runs"][0]["compute"]["modal_app_ids"].append(OTHER_APP_ID)
+        document["runs"][0]["compute"]["dashboard_url"] = (
+            f"https://modal.com/apps/repro-sign/main/{OTHER_APP_ID}"
+        )
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_modal_run_requires_app_ids(self) -> None:
+        document = self.modal_run_document()
+        del document["runs"][0]["compute"]["modal_app_ids"]
+        self.assert_invalid(document, "needs compute.modal_app_ids")
+
+    def test_app_ids_must_be_modal_app_ids(self) -> None:
+        for value in ("ap-x", ["unknown"], ["ap-short"], [APP_ID, APP_ID]):
+            with self.subTest(value=value):
+                document = self.modal_run_document()
+                document["runs"][0]["compute"]["modal_app_ids"] = value
+                message = (
+                    "has duplicates"
+                    if value == [APP_ID, APP_ID]
+                    else ("must be a list of Modal app IDs")
+                )
+                self.assert_invalid(document, message)
+
+    def test_missing_app_id_needs_noncompliance(self) -> None:
+        document = self.modal_run_document()
+        document["runs"][0]["compute"]["modal_app_ids"] = []
+        self.assert_invalid(document, "has no app ID")
+        document["noncompliance"] = [
+            {
+                "id": "app-id-not-recorded",
+                "description": "The launch output with the app ID was lost.",
+                "requirement": "AGENTS.md: record the Modal app ID of every run.",
+                "run_ids": ["run-1"],
+            }
+        ]
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_every_mentioned_app_id_is_listed(self) -> None:
+        document = self.modal_run_document()
+        document["runs"][0]["detail"] = f"Resumed in {OTHER_APP_ID}."
+        self.assert_invalid(
+            document, f"mentions {OTHER_APP_ID} but compute.modal_app_ids omits it"
+        )
+
+    def test_run_mentioning_an_app_id_needs_app_ids(self) -> None:
+        document = valid_document()
+        document["runs"][0]["modal"] = {"dashboard_url": f"https://x/{APP_ID}"}
+        self.assert_invalid(document, "needs compute.modal_app_ids")
+
+    def test_run_naming_an_app_must_declare_modal(self) -> None:
+        document = self.modal_run_document()
+        del document["runs"][0]["compute"]["platform"]
+        self.assert_invalid(document, "compute.platform must be 'modal'")
+
+    def test_null_shared_cache_needs_noncompliance(self) -> None:
+        document = self.modal_run_document()
+        del document["runs"][0]["compute"]["shared_cache"]
+        self.assert_invalid(document, "needs shared_cache; use null")
+        document["runs"][0]["compute"]["shared_cache"] = None
+        self.assert_invalid(document, "shared_cache null; record the lapse")
+        document["noncompliance"] = [
+            {
+                "id": "hf-cache-not-recorded",
+                "description": "The run entry does not record the cache mount.",
+                "requirement": "AGENTS.md: every Modal run mounts huggingface-cache.",
+                "run_ids": ["run-1"],
+            }
+        ]
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        del document["runs"][0]["compute"]["shared_cache"]  # entry alone is not enough
+        self.assert_invalid(document, "needs shared_cache; use null")
+
+    def test_legacy_app_id_fields_are_rejected(self) -> None:
+        for where, field in (
+            ("compute", "modal_app_id"),
+            ("compute", "app_id"),
+            ("run", "app_id"),
+            ("modal", "app_id"),
+        ):
+            with self.subTest(where=where, field=field):
+                document = self.modal_run_document()
+                run = document["runs"][0]
+                target = {"run": run, "compute": run["compute"]}.get(where)
+                if target is None:
+                    target = run.setdefault("modal", {})
+                target[field] = APP_ID
+                self.assert_invalid(document, "is replaced by compute.modal_app_ids")
 
     def test_modal_gpu_run_requires_gpu_and_cost_ceilings(self) -> None:
         document = valid_document()
@@ -467,6 +1129,152 @@ class ValidatorTest(unittest.TestCase):
         result = self.validate(document)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("needs max_gpu_hours", result.stderr)
+
+    def test_cost_ceiling_currency_follows_declaration_date(self) -> None:
+        old = self.gpu_run_document("2026-11-19T10:00:00Z")
+        new = self.gpu_run_document("2026-11-21T10:00:00Z")
+        for document in (old, new):
+            result = self.validate(document)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        old["runs"][0]["stop_policy"]["max_cost_usd"] = 4.0  # both, before cut-off
+        self.assertEqual(self.validate(old).returncode, 0)
+        cases = {
+            "CHF after cut-off": {"max_cost_chf": 5.0},
+            "USD ceiling missing": {"max_cost_usd": None},
+        }
+        for name, change in cases.items():
+            with self.subTest(name):
+                document = self.gpu_run_document("2026-11-21T10:00:00Z")
+                stop_policy = document["runs"][0]["stop_policy"]
+                stop_policy.update(change)
+                result = self.validate(document)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("max_cost_usd", result.stderr)
+
+    def gpu_run_document(self, started_at: str) -> dict:
+        document = valid_document()
+        run = document["runs"][0]
+        run["started_at_utc"] = started_at
+        run["finished_at_utc"] = started_at.replace("T10:00", "T10:30")
+        run["stop_policy"]["declared_at_utc"] = started_at.replace("T10:00", "T09:55")
+        run["stop_policy"]["max_gpu_hours"] = 1.0
+        stop_policy = run["stop_policy"]
+        if stop_policy["declared_at_utc"] >= "2026-11-20":
+            del stop_policy["max_cost_chf"]
+            stop_policy["max_cost_usd"] = 5.0
+        else:
+            stop_policy["max_cost_chf"] = 5.0
+        run["compute"] = {
+            "platform": "modal",
+            "modal_profile": "repro-sign",
+            "modal_app_ids": [APP_ID],
+            "gpu_count": 1,
+            "shared_cache": {
+                "modal_volume": "huggingface-cache",
+                "mount_path": "/cache/huggingface",
+                "environment": {
+                    "HF_HOME": "/cache/huggingface",
+                    "HF_HUB_CACHE": "/cache/huggingface/hub",
+                },
+            },
+            "usage": {
+                "gpu_hours": 0.5,
+                "gpu_hours_basis": "measured",
+                "cost_usd": 1.1,
+                "cost_basis": "billed",
+                "source": "modal billing report --start 2026-11-20 -r h, app ap-x",
+            },
+        }
+        return document
+
+    def test_undeclared_ceilings_need_a_noncompliance_entry(self) -> None:
+        for started_at, cost_field in (
+            ("2026-10-01T10:00:00Z", "max_cost_chf"),
+            ("2026-11-21T10:00:00Z", "max_cost_usd"),
+        ):
+            with self.subTest(cost_field=cost_field):
+                document = self.gpu_run_document(started_at)
+                document["runs"][0]["stop_policy"].update(
+                    {"max_gpu_hours": None, cost_field: None}
+                )
+                self.assert_invalid(document, f"needs {cost_field}, an explicit")
+                document["noncompliance"] = [
+                    {
+                        "id": "ceilings-not-declared",
+                        "description": "Launched with only the Modal timeout.",
+                        "requirement": "stopping-criteria.md: declare ceilings.",
+                        "run_ids": ["run-1"],
+                    }
+                ]
+                result = self.validate(document)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_gpu_run_with_usage_validates(self) -> None:
+        result = self.validate(self.gpu_run_document("2026-11-20T10:00:00Z"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_gpu_run_requires_usage(self) -> None:
+        for started_at in ("2026-08-20T10:00:00Z", "2026-11-20T10:00:00Z"):
+            with self.subTest(started_at=started_at):
+                document = self.gpu_run_document(started_at)
+                del document["runs"][0]["compute"]["usage"]
+                result = self.validate(document)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("needs compute.usage", result.stderr)
+
+    def test_billed_usage_needs_app_ids(self) -> None:
+        document = self.gpu_run_document("2026-11-20T10:00:00Z")
+        document["runs"][0]["compute"]["modal_app_ids"] = []
+        document["noncompliance"] = [
+            {
+                "id": "app-id-not-recorded",
+                "description": "The launch output with the app ID was lost.",
+                "requirement": "AGENTS.md: record the Modal app ID of every run.",
+                "run_ids": ["run-1"],
+            }
+        ]
+        self.assert_invalid(document, "cost_basis 'billed' needs compute.modal_app_ids")
+        usage = document["runs"][0]["compute"]["usage"]
+        usage.update(gpu_hours_basis="upper_bound", cost_basis="rate_estimate")
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_cpu_run_may_omit_usage(self) -> None:
+        document = self.gpu_run_document("2026-11-20T10:00:00Z")
+        compute = document["runs"][0]["compute"]
+        compute["gpu_count"] = 0
+        del compute["usage"]
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_usage_fields_are_controlled(self) -> None:
+        cases = {
+            "gpu_hours": (-1, "gpu_hours must be a nonnegative number"),
+            "cost_usd": (None, "cost_usd must be a nonnegative number"),
+            "gpu_hours_basis": ("guess", "gpu_hours_basis must be one of"),
+            "cost_basis": ("invoice", "cost_basis must be one of"),
+            "source": ("", "source must be a non-empty string"),
+            "cost_chf": (1.0, "unknown field 'cost_chf'"),
+        }
+        for field, (value, message) in cases.items():
+            with self.subTest(field=field):
+                document = self.gpu_run_document("2026-11-20T10:00:00Z")
+                document["runs"][0]["compute"]["usage"][field] = value
+                result = self.validate(document)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+
+    def test_gpu_hours_and_cost_only_in_usage(self) -> None:
+        for field in ("gpu_hours", "process_gpu_hours", "cost_chf", "cost_note"):
+            with self.subTest(field=field):
+                document = self.gpu_run_document("2026-11-20T10:00:00Z")
+                document["runs"][0]["compute"][field] = 1.0
+                result = self.validate(document)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(
+                    f"compute.{field}: record GPU-hours and cost only in compute.usage",
+                    result.stderr,
+                )
 
     def test_not_produced_requires_coded_reason_and_evidence(self) -> None:
         document = valid_document()
@@ -728,144 +1536,117 @@ class ValidatorTest(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
 
-    def test_candidate_ingestion_creates_current_record_shape(self) -> None:
+    def ingest(
+        self, export: object, existing: dict | None = None
+    ) -> tuple[subprocess.CompletedProcess[str], dict | None]:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            source = root / "candidates.json"
+            source = root / "reproductions-paper-1-2026-11-19.json"
             output = root / "reproduction.json"
-            source.write_text(
-                json.dumps(
-                    [
-                        {
-                            "paper_id": "paper-1",
-                            "confirmation": "confirmed",
-                            "status": "final",
-                        }
-                    ]
-                ),
-                encoding="utf-8",
-            )
+            source.write_text(json.dumps(export), encoding="utf-8")
+            if existing is not None:
+                output.write_text(json.dumps(existing), encoding="utf-8")
             result = subprocess.run(
                 ["python3", str(INGESTER), str(source), "paper-1", str(output)],
                 check=False,
                 capture_output=True,
                 text=True,
             )
-            self.assertEqual(result.returncode, 0, result.stderr)
-            written = json.loads(output.read_text())
-            self.assertEqual(written["paper_id"], "paper-1")
-            self.assertEqual(written["assignment"]["kind"], "queue_record")
+            written = json.loads(output.read_text()) if output.exists() else None
+            return result, written
+
+    def test_candidate_ingestion_creates_current_record_shape(self) -> None:
+        result, written = self.ingest(tracker_export())
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(written["paper_id"], "paper-1")
+        self.assertEqual(written["assignment"]["kind"], "queue_record")
+        self.assertEqual(written["assignment"]["normalized"]["title"], "A paper")
+
+    def test_candidate_ingestion_rejects_ineligible_exports(self) -> None:
+        wrong_relation = tracker_export()
+        wrong_relation["paper"] = "other"
+        cases = {
+            "candidate list": [tracker_export()],
+            "paper export": tracker_export()["expand"]["paper"],
+            "not final": tracker_export(status="flagged"),
+            "other paper": tracker_export(paper_id="paper-2"),
+            "wrong relation": wrong_relation,
+        }
+        for name, export in cases.items():
+            with self.subTest(name):
+                result, written = self.ingest(export)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIsNone(written)
 
     def test_candidate_ingestion_redacts_email_addresses(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            source = root / "candidates.json"
-            output = root / "reproduction.json"
-            source.write_text(
-                json.dumps(
-                    [
-                        {
-                            "paper_id": "paper-1",
-                            "confirmation": "confirmed",
-                            "status": "final",
-                            "finalized_by": "reviewer@example.com",
-                            "comments": "See reviewer@example.com for the note.",
-                            "status_history": [
-                                {"by": "editor@example.org", "after": "final"}
-                            ],
-                            "expand": {
-                                "datasets": [
-                                    {
-                                        "id": "dataset-1",
-                                        "name": "Example",
-                                        "assignees": ["owner@example.edu"],
-                                        "comments": "",
-                                        "url": [],
-                                    }
-                                ]
-                            },
-                        }
-                    ]
-                ),
-                encoding="utf-8",
-            )
-            result = subprocess.run(
-                ["python3", str(INGESTER), str(source), "paper-1", str(output)],
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(result.returncode, 0, result.stderr)
-            written = json.loads(output.read_text())
-            stored = json.dumps(written["assignment"])
-            self.assertNotIn("@", stored)
-            self.assertEqual(written["assignment"]["record"]["status"], "final")
-            self.assertEqual(
-                written["assignment"]["record"]["finalized_by"], "[redacted]"
-            )
-            self.assertIn("[redacted]", written["assignment"]["normalized"]["comments"])
+        export = tracker_export(
+            finalized_by="reviewer@example.com",
+            comments="See reviewer@example.com for the note.",
+            status_history=[{"by": "editor@example.org", "after": "final"}],
+            expand={
+                "datasets": [
+                    {
+                        "id": "dataset-1",
+                        "name": "Example",
+                        "assignees": ["owner@example.edu"],
+                        "comments": "",
+                        "url": [],
+                    }
+                ]
+            },
+        )
+        export["assignees"] = ["assignee@example.com"]
+        result, written = self.ingest(export)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("@", json.dumps(written["assignment"]))
+        paper = written["assignment"]["record"]["expand"]["paper"]
+        self.assertEqual(paper["finalized_by"], "[redacted]")
+        self.assertIn("[redacted]", written["assignment"]["normalized"]["comments"])
 
     def test_candidate_ingestion_preserves_existing_sections(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            source = root / "candidates.json"
-            output = root / "reproduction.json"
-            source.write_text(
-                json.dumps(
-                    [
-                        {
-                            "paper_id": "paper-1",
-                            "confirmation": "confirmed",
-                            "status": "final",
-                        }
-                    ]
-                ),
-                encoding="utf-8",
-            )
-            output.write_text(
-                json.dumps({"paper_id": "paper-1", "paper": {"title": "Preserved"}}),
-                encoding="utf-8",
-            )
-            result = subprocess.run(
-                ["python3", str(INGESTER), str(source), "paper-1", str(output)],
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(
-                json.loads(output.read_text())["paper"]["title"], "Preserved"
-            )
+        result, written = self.ingest(
+            tracker_export(), {"paper_id": "paper-1", "paper": {"title": "Preserved"}}
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(written["paper"]["title"], "Preserved")
 
     def test_candidate_ingestion_rejects_retired_version_field(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            source = root / "candidates.json"
-            output = root / "reproduction.json"
-            source.write_text(
-                json.dumps(
-                    [
-                        {
-                            "paper_id": "paper-1",
-                            "confirmation": "confirmed",
-                            "status": "final",
-                        }
-                    ]
-                ),
-                encoding="utf-8",
-            )
-            output.write_text(
-                json.dumps({"schema_version": "retired", "paper_id": "paper-1"}),
-                encoding="utf-8",
-            )
-            result = subprocess.run(
-                ["python3", str(INGESTER), str(source), "paper-1", str(output)],
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn("retired version field", result.stderr)
+        result, _ = self.ingest(
+            tracker_export(), {"schema_version": "retired", "paper_id": "paper-1"}
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("retired version field", result.stderr)
+
+    def test_queue_record_must_be_a_final_tracker_export(self) -> None:
+        document = valid_document()
+        document["assignment"] = {
+            "kind": "queue_record",
+            "source": {"path": "export.json", "sha256": "a" * 64},
+            "record": tracker_export(paper_id=document["paper_id"]),
+        }
+        result = self.validate(document)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        legacy = {
+            "paper_id": document["paper_id"],
+            "confirmation": "confirmed",
+            "status": "final",
+        }
+        for name, record in {
+            "legacy": legacy,
+            "not final": tracker_export(
+                paper_id=document["paper_id"], status="needs_review"
+            ),
+            "other paper": tracker_export(),
+            "legacy unconfirmed": {**legacy, "confirmation": "pending"},
+        }.items():
+            with self.subTest(name):
+                document["assignment"]["record"] = record
+                result = self.validate(document)
+                if name == "legacy":
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("queue record", result.stderr)
 
 
 if __name__ == "__main__":

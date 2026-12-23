@@ -139,12 +139,14 @@ match `reproduction.json.paper_id`:
 **Paper ID:** `8526aecd1407305d815883725a864405e31a54c1`
 ```
 
-For a queue-backed assignment this is the reviewing platform's own unique record ID — the value
-the record was selected by — so that a report can be traced back to the exact annotated
+For a queue-backed assignment this is the paper's `paper_id` on the queue, the study's
+annotation and reviewing platform ([repro-sign-survey-ui](https://github.com/bricksdont/repro-sign-survey-ui)),
+not the platform's internal record `id`. It is the value the export was downloaded by, so that a report can be traced back to the exact annotated
 candidate and matched up with Team S's pool during analysis. Do not substitute the directory
 slug there; the slug is the path, not the identity. A `direct_user_request` assignment has no
-platform record, and uses the paper slug instead. The validator does not cross-check this line
-against the JSON the way it does the statuses, so it is on the reviewer.
+platform record, and uses the paper slug instead; this includes papers outside the study sample,
+such as the Camgoz examples. The validator checks that the line matches the JSON; whether
+`paper_id` is the right ID is on the reviewer.
 
 **Guesses, deviations and noncompliance are filed correctly.** The validator checks the shape, not
 the classification. Check each `kind`: a `guess` is only where the paper is silent; the paper
@@ -154,15 +156,44 @@ unset environment variable, a skipped discussion — sits in `guesses_and_deviat
 `noncompliance`, and the converse. An empty array is a claim that there are none, so it deserves the
 same scrutiny as a full one.
 
+**Author contact is decided and justified.** The validator checks that `author_contact_decision`
+and `contacts` are consistent, not that they are true. For `human_declined`, check that the
+evidence shows a human made the decision. For the `not_needed_*` codes, check the guesses for
+questions the authors could answer. `pending_human` may merge; someone should then decide and send
+the questions, using the email template linked in `evidence-and-retries.md`. A message asks for
+the experiment code (unless the published code already covers it) and the specific questions, and neither the questions nor any message
+may contain reproduced values. To list what
+is waiting for a human or for a reply:
+
+```bash
+python3 - <<'EOF'
+import json, pathlib
+for path in sorted(pathlib.Path("papers").glob("*/reproduction.json")):
+    record = json.loads(path.read_text())
+    if record["author_contact_decision"]["reason_code"] == "pending_human":
+        print(path.parent.name, "pending_human")
+    for contact in record["contacts"]:
+        if contact["response"] is None:
+            print(path.parent.name, contact["id"], "no reply as of", contact["no_reply_as_of"])
+EOF
+```
+
 **Pins are immutable.** Every Git source pinned to a full commit SHA, never a branch or tag;
 non-Git artifacts carrying a checksum; Hugging Face revisions pinned. A reviewer should be able
 to fetch exactly what ran.
 
-**Provenance and attribution hold up.** `assignment` preserves one final/confirmed record (or
+**Provenance and attribution hold up.** `assignment` preserves one queue record for a final paper (or
 direct-assignment provenance) and its source hash, with no invented queue-review fields.
 `agents` records model and harness separately, and each run's `agent_ids` points at whoever ran
 it; unknown identity is `null` with an explanation, never a plausible guess. Modal runs record
 the `repro-sign` profile, app and run IDs, GPU, and timings — and never token IDs or credentials.
+
+**GPU usage is billed before merge.** Every GPU Modal run carries `compute.usage`. Contributors
+without billing access record estimates (`upper_bound` / `rate_estimate`); CI accepts them because
+the author cannot do better. If you merge, you hold the Owner or Manager role: before merging,
+replace each estimate whose run lists `compute.modal_app_ids` with `measured` / `billed` values
+from the recipe in `references/stopping-criteria.md`, and update `source`. Only runs without a
+recorded app ID keep estimates.
 
 **Data is gated, not assumed.** Each dataset entry should establish version, subset, split,
 preprocessing, access path, licence or permission basis, expected counts, and a checksum.
@@ -190,3 +221,17 @@ conflict of interest and hand it to someone else.
 
 Interpretation of outcomes is Team C's job. Reviewers here confirm that the numbers and evidence
 are sound, not whether a paper "passed".
+
+## Releasing the base image
+
+The base image `ghcr.io/sign-language-processing/reproduction` is versioned separately from the
+repository. Repository releases (`v2.0.0`, …) never build it; only image tags do.
+
+1. Merge the `Dockerfile` change to `main`.
+2. Push a tag `image-v<NGC version>.<build>` on that commit, for example `image-v26.04.01` for the
+   first build on NGC PyTorch 26.04. The workflow publishes the image as `v26.04.01` and moves
+   `:latest`.
+3. The workflow run's summary shows the new digest. Open a PR that updates the pinned digest in
+   `AGENTS.md`. Agents start using the new image only once that PR merges.
+
+Existing reproductions keep the digest they pinned; never repoint them to a newer image.

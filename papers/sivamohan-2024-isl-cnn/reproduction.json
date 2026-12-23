@@ -13,7 +13,7 @@
     }
   ],
   "assignment": {
-    "kind": "direct_user_request",
+    "kind": "queue_record",
     "source": {
       "path": "reproductions-6eeabb6bf1ef16b3c7185ce9198f4b4964dc790e-2026-09-29.json",
       "sha256": "a7f4510ce9d8a827055a99f916e17fcca75d64bd7e185c97df52e88f8ee7fbfc"
@@ -147,7 +147,7 @@
     "preference_level_basis": "Provisional. No paper-owned code was found in the brief search, so any attempt would have required reimplementation from the paper. No implementation was carried out.",
     "blocker": {
       "reason_code": "target_ambiguous",
-      "detail": "The requested Fig. 7 (99.97% accuracy implied by its counts) and the paper's reported 97.85%, which it says is computed from Fig. 7, are mutually inconsistent. The team decided on Slack not to attempt a reproduction.",
+      "detail": "The requested Fig. 7 (99.97% accuracy implied by its counts) and the paper's reported 97.85%, which it says is computed from Fig. 7, are mutually inconsistent. The team decided on Slack not to attempt a reproduction. The authors' reply of 2026-12-18 to the clarification request did not resolve the inconsistency and offered code only against payment of retrieval costs, which the study declined; the reproduction is closed.",
       "target_ids": [
         "fig7-confusion-matrix-accuracy",
         "text-accuracy-97-85"
@@ -305,8 +305,7 @@
         }
       ],
       "required_action": "Human decision on target identity (raised with the team in #repro-sign-team-r).",
-      "resolution": "Resolved by team decision in #repro-sign-team-r: do not implement or run experiments, and record the paper as not reproduced because of the irreconcilable target numbers. No alternative was selected. Recorded on 2026-09-29.",
-      "author_contact": "None. No independent attempt was made, so author contact was not initiated under the reporting-integrity policy."
+      "resolution": "Resolved by team decision in #repro-sign-team-r: do not implement or run experiments, and record the paper as not reproduced because of the irreconcilable target numbers. No alternative was selected. Recorded on 2026-09-29."
     }
   ],
   "guesses_and_deviations": [
@@ -320,5 +319,42 @@
       "effect": "Establishes the inconsistency; no result depends on it"
     }
   ],
-  "noncompliance": []
+  "noncompliance": [],
+  "author_contact_decision": {
+    "reason_code": "contacted",
+    "detail": "The authors were asked which of the paper's conflicting accuracies is the test result and how the 12,380 test samples of Fig. 7 relate to the 4,681 images they shared, and for the code. The authors replied on 2026-12-18 that the code is restricted by their university and could be retrieved only if the study covered the costs; they did not answer the questions. The study did not take up the offer and closed the reproduction."
+  },
+  "contacts": [
+    {
+      "id": "dataset-access-correspondence",
+      "kind": "data_access",
+      "party": "The paper's authors",
+      "sent_at": null,
+      "sent_by_role": "not recorded; see the queue's dataset record",
+      "purpose": "Request access to the dataset. The sending and reply dates and the messages are not recorded here; the queue's dataset record says the authors replied (contacted_got_reply).",
+      "related_ids": [],
+      "results_disclosed": false,
+      "response": "The authors replied; see the queue's dataset record.",
+      "response_at": null,
+      "no_reply_as_of": null,
+      "changed": "Nothing in this attempt, which ran no experiment."
+    },
+    {
+      "id": "author-questions-1",
+      "kind": "post_attempt_author_clarification",
+      "party": "The paper's authors, by email",
+      "sent_at": "2026-12-17",
+      "sent_by_role": "study team member",
+      "purpose": "Ask which number is the test accuracy (Fig. 7 implies 99.97%, the text reports 97.85% from the same matrix, and Section VII reports 94.10% training and 99.25% validation accuracy) and on which data each was computed; how the 12,380 test samples were created from the 4,681 shared images and how the data were split; and for the original code. Answers would resolve the target identity behind gate target-fig7-vs-97-85.",
+      "related_ids": [
+        "target-fig7-vs-97-85",
+        "fig7-accuracy"
+      ],
+      "results_disclosed": false,
+      "response": "The authors replied that the original source code is restricted under their university's access arrangements; retrieving it would require reactivating university resources, renewing subscriptions, and administrative approvals, possibly at additional cost, and they offered to explore retrieving and sharing it if the study covered those expenses. The reply did not answer the questions on the conflicting accuracies or on how the Fig. 7 test samples relate to the shared images.",
+      "response_at": "2026-12-18",
+      "no_reply_as_of": null,
+      "changed": "Nothing in the record's numbers or gates: the questions behind gate target-fig7-vs-97-85 remain unanswered and no code was shared. A study team member decided not to pay for code retrieval and closed the reproduction (recorded 2026-12-21)."
+    }
+  ]
 }

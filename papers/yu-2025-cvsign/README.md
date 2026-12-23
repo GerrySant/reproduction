@@ -128,11 +128,13 @@ With the gates at zero, the patched encoder reproduces torchvision's ImageNet Re
 
 ## Noncompliance
 
-None.
+| ID | Description | Requirement | Run IDs | Effect | Resolution |
+| --- | --- | --- | --- | --- | --- |
+| `modal-app-ids-incomplete` | io-gpu-probe-001 ran several probe apps but recorded only two app IDs. The record's former modal_app_id value read: "ap-ntSRJUo5LsTzGqS0BLKpOT (io_probe phoenix14 w=4); ap-NOpSUTL3cXqOhS5oLCl8Ih (gpu_probe A100); plus io_probe w=16/32 and gpu_probe L4/A10G/T4 apps". | AGENTS.md, Modal workspace invariant: record the Modal app ID of every run (now compute.modal_app_ids). | `io-gpu-probe-001` | Modal billing cannot be matched to the run, so its GPU-hours and cost cannot be read from billing. |  |
 
 ## Environment and patches
 
-- `Dockerfile`: `ghcr.io/sign-language-processing/reproduction:latest` (NGC PyTorch 26.02: PyTorch 2.11.0a0, CUDA 13.1, cuDNN 9.19, Python 3.12). On top: SCTK, ctcdecode, `opencv-python-headless==4.10.0.84`, `scipy==1.13.1`, `gdown==5.2.0`, pristine CorrNet at `/opt/CorrNet`, and the patched CVSign tree at `/workspace/CVSign`. CorrNet's own pins (opencv 4.5.5, scipy 1.7, numpy 1.20) have no Python 3.12 wheels; SciPy 1.13 is the newest that still ships `scipy.misc`, which CorrNet imports.
+- `Dockerfile`: `ghcr.io/sign-language-processing/reproduction@sha256:305b6165d306192996358ca312d9a751fa409f43063a76dc7758880a8f905291` (image release v26.02.02; NGC PyTorch 26.02: PyTorch 2.11.0a0, CUDA 13.1, cuDNN 9.19, Python 3.12). The runs' Dockerfile referenced `:latest`, which resolved to this digest throughout; the committed file now pins it, so its hash differs from the recorded `dockerfile_sha256`. On top: SCTK, ctcdecode, `opencv-python-headless==4.10.0.84`, `scipy==1.13.1`, `gdown==5.2.0`, pristine CorrNet at `/opt/CorrNet`, and the patched CVSign tree at `/workspace/CVSign`. CorrNet's own pins (opencv 4.5.5, scipy 1.7, numpy 1.20) have no Python 3.12 wheels; SciPy 1.13 is the newest that still ships `scipy.misc`, which CorrNet imports.
 - `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1`: upstream `torch.load` of its own checkpoints, which carry numpy RNG state, fails under PyTorch ≥ 2.6 defaults.
 - Upstream is run as published through `main.py --config ./configs/cvsign.yaml`. `main.py`'s "remove existing work dir?" prompt is answered `n` on stdin, so resumed runs keep their files.
 
@@ -193,7 +195,7 @@ The `diagnose_*` entry points behind the cuDNN CTC diagnosis are no longer in th
 
 ## Execution evidence and compute
 
-All runs are in `reproduction.json.runs` with Modal app IDs, timestamps, ceilings and artifact hashes. Outputs live on the Modal Volume `yu-2025-cvsign-results` under `runs/{run_id}/`: upstream `log.txt`, `dev.txt`, `test.txt`, sclite outputs, checkpoints and `dirty.patch`, the exact source diff each run used.
+All runs are in `reproduction.json.runs` with Modal app IDs (incomplete for `io-gpu-probe-001`; see Noncompliance), timestamps, ceilings and artifact hashes. Outputs live on the Modal Volume `yu-2025-cvsign-results` under `runs/{run_id}/`: upstream `log.txt`, `dev.txt`, `test.txt`, sclite outputs, checkpoints and `dirty.patch`, the exact source diff each run used.
 
 `preflight-phoenix14t-004` (one L40S, 46068 MiB):
 
@@ -205,9 +207,9 @@ All runs are in `reproduction.json.runs` with Modal app IDs, timestamps, ceiling
 | Checkpoint | 829 MB per epoch |
 | Resume | epoch 1 continued from the epoch-0 checkpoint; mean loss 182.6 → 111.0 |
 
-**Full run (`full-phoenix14t-002`), measured:** 63 epochs at about 33 min each (32 min training, 1.5 min dev evaluation), on one L40S. That is **36.8 GPU-hours** of container time, including three recomputed epochs and staging, or about **USD 118** at USD 3.22/h. The approved ceilings were 70 GPU-hours, CHF 200 and 4 days. `eval-phoenix14t-002` took about 10 minutes more. The preflight projected 55 GPU-hours because its subset was weighted toward long clips.
+**Full run (`full-phoenix14t-002`), measured:** 63 epochs at about 33 min each (32 min training, 1.5 min dev evaluation), on one L40S. Modal billing gives **36.79 GPU-hours** and **USD 118.43**, including three recomputed epochs and staging. The approved ceilings were 70 GPU-hours, CHF 200 and 4 days. `eval-phoenix14t-002` took about 10 minutes more. The preflight projected 55 GPU-hours because its subset was weighted toward long clips.
 
-About 2.1 L40S GPU-hours of diagnostics and preflights plus about 1.5 CPU-hours of preprocessing were spent on 2026-09-27.
+About 2.1 L40S GPU-hours of diagnostics and preflights plus about 1.5 CPU-hours of preprocessing were spent on 2026-09-27. The 12 retained GPU runs among them billed 1.37 GPU-hours and USD 4.41.
 
 ## Attempts, failures and dead ends
 
@@ -219,3 +221,9 @@ About 2.1 L40S GPU-hours of diagnostics and preflights plus about 1.5 CPU-hours 
   - Two frame-preparation attempts were stopped by our own checks: running CorrNet's script on the CSVs found no frames because of the `{id}/1/` path, and counting all files instead of PNGs tripped on the `.lprof` file.
 - **Out-of-memory restarts in `full-phoenix14t-002`.** Three CUDA OOMs occurred during upstream's fp32 dev evaluation (2026-09-27T22:31Z, 2026-09-28T02:57Z and 05:43Z). Each was a single 10.41 GiB CCA affinity allocation, failing with about 11 GiB reserved but unallocated, i.e. fragmentation. Modal retries resumed each time from the previous epoch's checkpoint, costing about 35 minutes each and using all three retries. The run was stopped after the complete epoch-22 checkpoint and relaunched with `PYTORCH_ALLOC_CONF=expandable_segments:True`. That setting changes only the allocator, not the computation, and there was no OOM in the remaining 40 evaluations.
 - **`preflight-phoenix14t-003`** is classified `invalid_run`: all commands exited 0, but almost every update was skipped (cuDNN CTC NaN).
+
+## Author and team contact
+
+**Decision:** `not_needed_agrees`. The assessed values agree with the paper. No author contact was made.
+
+No contacts were made.

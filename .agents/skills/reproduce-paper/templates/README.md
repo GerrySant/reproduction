@@ -12,6 +12,8 @@
 
 **Numerical agreement:** `<agrees, does_not_agree, or not_assessed>` — <assessment basis>
 
+Only when a run used an author's answer (`status.assisted`), add `**Assisted pipeline status:**`, `**Assisted numerical agreement:**` and `**Assisted preference level:**` lines in the same form.
+
 **Attempt date:** <date>
 
 ## Reproduction agents
@@ -88,13 +90,13 @@ For Modal runs, record profile `repro-sign`, environment, app/function-call IDs,
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-Mirror `reproduction.json.guesses_and_deviations`: one column per field the validator allows, one row per entry, and an empty cell where an entry lacks an optional field. Include every missing detail filled in and every departure from the published protocol or released code, even if it seems harmless. Kind is `guess` (the paper is silent), `paper_deviation`, `code_deviation`, `paper_code_conflict` (the paper and the released code disagree), or `paper_internal_conflict` (the paper contradicts itself). Write "None." when the list is empty.
+Mirror `reproduction.json.guesses_and_deviations`: one column per field the validator allows, one row per entry, and an empty cell where an entry lacks an optional field. Write each ID in backticks; the validator checks that every ID appears under its heading. Include every missing detail filled in and every departure from the published protocol or released code, even if it seems harmless. Kind is `guess` (the paper is silent), `paper_deviation`, `code_deviation`, `paper_code_conflict` (the paper and the released code disagree), or `paper_internal_conflict` (the paper contradicts itself). Write "None." when the list is empty.
 
 ## Noncompliance
 
-| ID | Description | Requirement | Run IDs | Effect | Resolution |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
+| ID | Description | Requirement | Run IDs | Contact IDs | Effect | Resolution |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
 
 Mirror `reproduction.json.noncompliance` the same way, one column per allowed field: every point where this attempt did not meet a requirement of the study's own contract, such as a ceiling not declared before launch. These concern the process, not fidelity to the paper, so they never belong under Guesses and deviations. Write "None." when the list is empty.
 
@@ -108,4 +110,10 @@ Record how queue comments, copied-score, ethics, and human-evaluation flags were
 
 ## Author and team contact
 
-State none, or who was contacted, when, why, the response, and what it changed. Distinguish Team S data-access coordination from post-attempt author help.
+**Decision:** the `reason_code` from `reproduction.json.author_contact_decision` in backticks, then its detail, and its evidence or draft questions if it has them.
+
+| ID | Kind | Party | Sent | Sent by (role) | Purpose | Related IDs | Results disclosed | Response and date, or no reply as of | Changed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |  |  |
+
+Mirror `reproduction.json.contacts`, with each ID in backticks; write "No contacts were made." when it is empty. Never write reproduced values into questions or messages to authors.

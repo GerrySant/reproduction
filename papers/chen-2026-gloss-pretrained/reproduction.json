@@ -3165,12 +3165,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-Pbxhi3vPsb7QvDMxA49r7q",
+        "modal_app_ids": ["ap-Pbxhi3vPsb7QvDMxA49r7q"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-Pbxhi3vPsb7QvDMxA49r7q",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.034722222222222224,
-        "gpu_hours": 0.034722222222222224,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3178,6 +3177,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.0221,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.055232,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-Pbxhi3vPsb7QvDMxA49r7q; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3253,12 +3259,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-P0pGfnCDnfut4VXi6hSrW2",
+        "modal_app_ids": ["ap-P0pGfnCDnfut4VXi6hSrW2"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-P0pGfnCDnfut4VXi6hSrW2",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.042222222222222223,
-        "gpu_hours": 0.042222222222222223,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3266,6 +3271,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.038891,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.096772,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-P0pGfnCDnfut4VXi6hSrW2; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3339,12 +3351,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-MNYRcjgzkl2DPHJmUUwZdJ",
+        "modal_app_ids": ["ap-MNYRcjgzkl2DPHJmUUwZdJ"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-MNYRcjgzkl2DPHJmUUwZdJ",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.042222222222222223,
-        "gpu_hours": 0.042222222222222223,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3352,6 +3363,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.027222,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.067747,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-MNYRcjgzkl2DPHJmUUwZdJ; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3425,12 +3443,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-UOq4iWlpwR0rfewbwL3uzB",
+        "modal_app_ids": ["ap-UOq4iWlpwR0rfewbwL3uzB"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-UOq4iWlpwR0rfewbwL3uzB",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.08555555555555555,
-        "gpu_hours": 0.08555555555555555,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3438,6 +3455,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.032222,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.080164,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-UOq4iWlpwR0rfewbwL3uzB; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3511,12 +3535,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-Yr9ULepkTHuw5roMIylNov",
+        "modal_app_ids": ["ap-Yr9ULepkTHuw5roMIylNov"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-Yr9ULepkTHuw5roMIylNov",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.025833333333333333,
-        "gpu_hours": 0.025833333333333333,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3524,6 +3547,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.023333,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.058058,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-Yr9ULepkTHuw5roMIylNov; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3597,12 +3627,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-fDt8CedDTj7wILrD7TEJ0j",
+        "modal_app_ids": ["ap-fDt8CedDTj7wILrD7TEJ0j"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-fDt8CedDTj7wILrD7TEJ0j",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.025,
-        "gpu_hours": 0.025,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3610,6 +3639,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.029481,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.07336,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-fDt8CedDTj7wILrD7TEJ0j; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3683,12 +3719,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-QJkrl7MDKPEkWcBvrVhVIH",
+        "modal_app_ids": ["ap-QJkrl7MDKPEkWcBvrVhVIH"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-QJkrl7MDKPEkWcBvrVhVIH",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.03333333333333333,
-        "gpu_hours": 0.03333333333333333,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3696,6 +3731,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.036111,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.089891,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-QJkrl7MDKPEkWcBvrVhVIH; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3769,12 +3811,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-MdtpBTDGky6WVQndqBqfaJ",
+        "modal_app_ids": ["ap-MdtpBTDGky6WVQndqBqfaJ"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-MdtpBTDGky6WVQndqBqfaJ",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.034166666666666665,
-        "gpu_hours": 0.034166666666666665,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3782,6 +3823,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.029449,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.073322,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-MdtpBTDGky6WVQndqBqfaJ; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3855,12 +3903,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-CYinJDA4MnmckRwl5y1Ix0",
+        "modal_app_ids": ["ap-CYinJDA4MnmckRwl5y1Ix0"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-CYinJDA4MnmckRwl5y1Ix0",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.11361111111111111,
-        "gpu_hours": 0.11361111111111111,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3868,6 +3915,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.110556,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.275387,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-CYinJDA4MnmckRwl5y1Ix0; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -3941,12 +3995,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-U8L7Wq7jCYIbaJUfztsjqa",
+        "modal_app_ids": ["ap-U8L7Wq7jCYIbaJUfztsjqa"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-U8L7Wq7jCYIbaJUfztsjqa",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.025,
-        "gpu_hours": 0.025,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -3954,6 +4007,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.030555,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.076064,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-U8L7Wq7jCYIbaJUfztsjqa; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -4027,12 +4087,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "unknown (app list lost overnight local-session disconnect; scores.json content on the results Volume is the authoritative evidence)",
+        "modal_app_ids": [],
         "dashboard_url": null,
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 4.67,
-        "gpu_hours": 4.67,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -4040,6 +4099,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 4.666667,
+          "gpu_hours_basis": "upper_bound",
+          "cost_usd": 9.8,
+          "cost_basis": "rate_estimate",
+          "source": "No Modal app ID was recorded, so billing cannot be matched. GPU-hours = finished_at_utc - started_at_utc x gpu_count 1; cost = GPU-hours x A100-40GB rate 2.10 USD/h (billing rates, read 2026-11-16), GPU only, excluding CPU and memory; A100-40GB assumed from the paper's other runs"
         }
       },
       "artifact_ids": [
@@ -4113,12 +4179,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-DmB4fxYygSBbXEp5ppldgU",
+        "modal_app_ids": ["ap-DmB4fxYygSBbXEp5ppldgU"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-DmB4fxYygSBbXEp5ppldgU",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.06194444444444445,
-        "gpu_hours": 0.06194444444444445,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -4126,6 +4191,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.043129,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.107367,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-DmB4fxYygSBbXEp5ppldgU; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -4199,12 +4271,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-q4aXY6UaPuCSjzuVJM2LBv",
+        "modal_app_ids": ["ap-q4aXY6UaPuCSjzuVJM2LBv"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-q4aXY6UaPuCSjzuVJM2LBv",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.1827777777777778,
-        "gpu_hours": 0.1827777777777778,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -4212,6 +4283,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.180565,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.449856,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-q4aXY6UaPuCSjzuVJM2LBv; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -4282,12 +4360,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-LdVxTFB0PgikTgtuqygni5",
+        "modal_app_ids": ["ap-LdVxTFB0PgikTgtuqygni5"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-LdVxTFB0PgikTgtuqygni5",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.08,
-        "gpu_hours": 0.08,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -4295,6 +4372,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.088528,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.22645,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-LdVxTFB0PgikTgtuqygni5; GPU-hours = GPU cost / A100-40GB 2.10 USD/h, A10G 1.10 USD/h, L4 0.80 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -4365,12 +4449,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-8JgrUBFknKXfMhGQ2thA2r",
+        "modal_app_ids": ["ap-8JgrUBFknKXfMhGQ2thA2r"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-8JgrUBFknKXfMhGQ2thA2r",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.07,
-        "gpu_hours": 0.07,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -4378,6 +4461,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.066667,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.166217,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-8JgrUBFknKXfMhGQ2thA2r; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -4448,12 +4538,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-QR2imJvVWrADyUo0BtAj26",
+        "modal_app_ids": ["ap-QR2imJvVWrADyUo0BtAj26"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-QR2imJvVWrADyUo0BtAj26",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.176,
-        "gpu_hours": 0.176,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -4461,6 +4550,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.171572,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.428082,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-QR2imJvVWrADyUo0BtAj26; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -4533,12 +4629,11 @@
       "compute": {
         "platform": "modal",
         "modal_profile": "repro-sign",
-        "modal_app_id": "ap-UMxhPgJudqZ3y6ZkJHaiot",
+        "modal_app_ids": ["ap-UMxhPgJudqZ3y6ZkJHaiot"],
         "dashboard_url": "https://modal.com/apps/repro-sign/main/ap-UMxhPgJudqZ3y6ZkJHaiot",
         "hardware": "NVIDIA A100",
         "gpu_count": 1,
         "wall_time_hours": 0.167,
-        "gpu_hours": 0.167,
         "shared_cache": {
           "modal_volume": "huggingface-cache",
           "mount_path": "/cache/huggingface",
@@ -4546,6 +4641,13 @@
             "HF_HOME": "/cache/huggingface",
             "HF_HUB_CACHE": "/cache/huggingface/hub"
           }
+        },
+        "usage": {
+          "gpu_hours": 0.164352,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.409878,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report -r d --show-resources --json for 2026-08-01 to 2026-11-16 (queried in 31-day pieces), read 2026-11-16: all rows with object_id ap-UMxhPgJudqZ3y6ZkJHaiot; GPU-hours = GPU cost / A100-40GB 2.10 USD/h (billing rates, read 2026-11-16)"
         }
       },
       "artifact_ids": [
@@ -4562,7 +4664,7 @@
     {
       "artifact_id": "modal-app",
       "kind": "entrypoint",
-      "uri": "modal_app.py",
+      "uri": null,
       "sha256": "fc3daf73f73287f0d2d63f0d45d29dc2353406616b410f54a64653f531296323",
       "size_bytes": 13008
     },
@@ -4881,7 +4983,74 @@
     "The REPRO-SIGN survey tool record for this paper (repro-sign-survey-frontend.fly.dev/paper.html?id=550614802c03abf554dd1f3a4e65abfa34e6c07a) required authenticated PocketBase access with no public read rule; could not be used as the assignment source.",
     "No code/data-availability statement, GitHub repository, or project page was found for this paper itself despite searching the DOI/IEEE landing page, ResearchGate mirror, exact-title and author-name searches, and the corresponding author's personal homepage (libertywing.github.io/yanwang.github.io). Preference level 3 (reimplementation) applies to the mBART/mT5 finetuning systems; only the Transformer-tiny baseline can reuse published code (ref [33]'s kayoyin/transformer-slt), a preference-level-2 path."
   ],
-  "author_contact": "No author contact made yet; independent attempt has not been completed.",
   "ethics": "No new participants or human evaluation. CSL-Daily is restricted research-use data already covered by an existing signed institutional agreement for this project (see gate 'csl-daily-license'); no new access was requested and no restricted data will be redistributed.",
-  "noncompliance": []
+  "noncompliance": [
+    {
+      "id": "modal-app-id-not-recorded",
+      "description": "The app ID of reeval-mt5-large-csldaily was not recorded. The record's former modal_app_id value read: \"unknown (app list lost overnight local-session disconnect; scores.json content on the results Volume is the authoritative evidence)\".",
+      "requirement": "AGENTS.md, Modal workspace invariant: record the Modal app ID of every run (now compute.modal_app_ids).",
+      "run_ids": [
+        "reeval-mt5-large-csldaily"
+      ],
+      "effect": "Modal billing cannot be matched to the run, so its GPU-hours and cost cannot be read from billing."
+    },
+    {
+      "id": "preflight-code-not-committed",
+      "description": "The modal_app.py that ran preflight-mt5-small-phoenix (2026-08-31) was recorded as 13,008 bytes with SHA-256 fc3daf73f73287f0d2d63f0d45d29dc2353406616b410f54a64653f531296323. No committed version matches it: the file was committed once, in 7b12017, at 23,172 bytes, so the code that ran was a working copy that later grew. The artifact keeps the recorded hash and size, with uri null.",
+      "requirement": "AGENTS.md, Evidence and completion contract: a third party can repeat the attempt from the committed files and referenced immutable artifacts alone.",
+      "run_ids": [
+        "preflight-mt5-small-phoenix"
+      ],
+      "effect": "The preflight cannot be repeated exactly. It produced no target value; every reported score comes from later runs."
+    }
+  ],
+  "author_contact_decision": {
+    "reason_code": "pending_human",
+    "detail": "The independent attempt is complete, so author contact (Yan Wang, corresponding author) is now permitted. The questions have not been sent.",
+    "questions": [
+      {
+        "text": "Are Table 6's values single runs or averages over several seeds?",
+        "related_ids": [
+          "seed-policy-table6",
+          "table6-seed-policy"
+        ]
+      },
+      {
+        "text": "Which implementations of BLEU, ROUGE-L and METEOR were used, and how was Chinese text tokenized for scoring?",
+        "related_ids": [
+          "metric-implementation",
+          "metric-toolkit",
+          "csl-daily-scoring-tokenization"
+        ]
+      },
+      {
+        "text": "Which batch size, training budget, checkpoint rule and decoding settings were used for mBART and mT5?",
+        "related_ids": [
+          "finetuning-step-budget",
+          "checkpoint-selection",
+          "decoding-settings"
+        ]
+      },
+      {
+        "text": "How was attention dropout set for mT5?",
+        "related_ids": [
+          "mt5-attention-dropout"
+        ]
+      },
+      {
+        "text": "Which hyperparameters were used for the Transformer-tiny and back-translation baselines, and which 30K German sentences were back-translated?",
+        "related_ids": [
+          "baseline-hyperparameters",
+          "backtranslation-data"
+        ]
+      },
+      {
+        "text": "Can the code be shared?",
+        "related_ids": [
+          "finetuning-step-budget"
+        ]
+      }
+    ]
+  },
+  "contacts": []
 }
